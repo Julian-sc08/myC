@@ -1,0 +1,1212 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Tagebuch">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="icon" type="image/png" href="data:image/png;base64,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">
+<title>Cannabis-Tagebuch</title>
+<style>
+:root{--bg:#ffffff;--card:#f5f7f6;--card2:#eceff0;--line:#dde3e0;--text:#111111;--mut:#5c6662;--acc:#219653;--yel:#b7791f;--red:#d63c3c;--gray:#e6e9e8;--field:#ffffff}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:16px;-webkit-text-size-adjust:100%}
+body{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+header{max-width:720px;margin:0 auto;padding:calc(12px + env(safe-area-inset-top)) 16px 0}
+header h1{font-size:20px;margin:0}
+header div{color:var(--mut);font-size:13px;margin-top:2px}
+main{max-width:720px;margin:0 auto;padding:4px 12px 20px}
+h2{font-size:17px;margin:0 0 8px}
+h3{font-size:15px;margin:14px 0 6px;color:var(--mut);font-weight:600}
+.tab{display:none}.tab.on{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin:10px 0}
+.mut{color:var(--mut);font-size:14px}
+.small{font-size:12px}
+label{display:block;font-size:13px;color:var(--mut);margin:12px 0 4px}
+input,select,textarea{width:100%;background:var(--field);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:11px 12px;font-size:16px;font-family:inherit}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--acc);outline-offset:-1px}
+input[type=range]{padding:0;border:0;background:none;accent-color:var(--acc);height:32px}
+input[type=checkbox]{width:22px;height:22px;accent-color:var(--acc);margin:0;flex:none}
+.chk{display:flex;align-items:center;gap:10px;margin:12px 0;color:var(--text);font-size:15px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.btn{display:block;width:100%;margin-top:14px;padding:13px;border:0;border-radius:12px;background:var(--acc);color:#fff;font-weight:700;font-size:16px;cursor:pointer}
+.btn.sec{background:var(--card2);color:var(--text);border:1px solid var(--line)}
+.btn.danger{background:transparent;color:var(--red);border:1px solid var(--red)}
+.btn.inline{display:inline-block;width:auto;margin:0;padding:9px 14px;font-size:14px}
+.btns{display:flex;gap:8px;flex-wrap:wrap}
+.btns .btn{flex:1;min-width:120px}
+.del{background:none;border:1px solid var(--line);color:var(--red);border-radius:8px;padding:6px 10px;font-size:13px;cursor:pointer;flex:none}
+.hint{border-radius:10px;padding:10px 12px;font-size:14px;margin-top:10px;line-height:1.4}
+.hint.y{background:rgba(242,201,76,.1);border:1px solid rgba(242,201,76,.45);color:var(--yel)}
+.hint.r{background:rgba(235,87,87,.12);border:1px solid rgba(235,87,87,.5);color:var(--red)}
+.hint.g{background:rgba(111,207,151,.1);border:1px solid rgba(111,207,151,.45);color:var(--acc)}
+.hint.n{background:var(--card2);border:1px solid var(--line);color:var(--mut)}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px}
+.tile span{font-size:12px;color:var(--mut)}
+.tile b{display:block;font-size:20px;margin-top:4px}
+.today{border-radius:14px;padding:16px;margin:10px 0}
+.today.green{background:rgba(111,207,151,.16);border:1px solid var(--acc)}
+.today.gray{background:var(--gray);border:1px solid #c5ccc9}
+.today.red{background:rgba(235,87,87,.2);border:1px solid var(--red)}
+.today.yel{background:rgba(242,201,76,.16);border:1px solid var(--yel)}
+.today .big{font-size:22px;font-weight:700}
+.today .sub{margin-top:4px;font-size:14px;line-height:1.4}
+.today .meta{margin-top:10px;font-size:14px;color:var(--mut);line-height:1.6}
+.ringwrap{display:flex;align-items:center;gap:16px}
+.ringwrap svg{flex:none}
+.item{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--line)}
+.item:first-child{border-top:0}
+.item .body{flex:1;min-width:0}
+.item .t{font-weight:600}
+.item .d{color:var(--mut);font-size:13px;line-height:1.5;word-wrap:break-word}
+.thumb{width:56px;height:56px;border-radius:10px;object-fit:cover;background:#e3ebe6;display:flex;align-items:center;justify-content:center;font-size:26px;flex:none}
+.stars{display:flex;gap:6px}
+.stars button{background:none;border:0;font-size:30px;color:#c9cfcc;padding:0 2px;cursor:pointer}
+.stars button.on{color:#f2b01e}
+.photos{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.ph{position:relative;width:84px;height:84px}
+.ph img{width:100%;height:100%;object-fit:cover;border-radius:10px}
+.ph button{position:absolute;top:-6px;right:-6px;width:26px;height:26px;border-radius:50%;border:0;background:var(--red);color:#fff;font-size:14px;cursor:pointer}
+.bar{height:8px;background:#e1e6e3;border-radius:6px;overflow:hidden;margin:8px 0 4px}
+.bar i{display:block;height:100%;background:var(--acc);border-radius:6px}
+.strain{cursor:pointer}
+.pill{display:inline-block;font-size:12px;padding:2px 8px;border-radius:20px;background:var(--card2);border:1px solid var(--line);color:var(--mut);margin:2px 4px 2px 0}
+.calhead{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.calhead button{background:var(--card2);border:1px solid var(--line);color:var(--text);border-radius:10px;width:42px;height:38px;font-size:18px;cursor:pointer}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.cal .wd{text-align:center;font-size:11px;color:var(--mut);padding-bottom:2px}
+.day{aspect-ratio:1;border-radius:8px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:14px;cursor:pointer;position:relative;border:0;color:var(--text);font-family:inherit;padding:0}
+.day.free{background:rgba(111,207,151,.45)}
+.day.work{background:#eceeed;color:#9aa39f}
+.day.block{background:rgba(235,87,87,.55);color:#fff}
+.day.exam{background:#e7c870}
+.day.isToday{outline:2px solid #111;outline-offset:-2px}
+.day.sel{box-shadow:0 0 0 3px var(--acc)}
+.day .dot{width:6px;height:6px;border-radius:50%;background:#c98a00;margin-top:2px}
+.day .em{font-size:9px;position:absolute;top:1px;right:2px}
+.legend{display:flex;flex-wrap:wrap;gap:8px 14px;margin-top:12px;font-size:12px;color:var(--mut)}
+.legend span{display:flex;align-items:center;gap:5px}
+.legend i{width:14px;height:14px;border-radius:4px;display:inline-block}
+.chart{width:100%;height:auto;display:block}
+.chart text{fill:var(--mut);font-size:10px;font-family:system-ui,sans-serif}
+.chart text.cv{fill:var(--text);font-size:11px}
+nav{position:fixed;bottom:0;left:0;right:0;background:#ffffff;border-top:1px solid var(--line);display:flex;padding-bottom:env(safe-area-inset-bottom);z-index:20}
+nav button{flex:1;background:none;border:0;color:var(--mut);padding:8px 0 7px;font-size:10.5px;display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer;font-family:inherit}
+nav button .ic{font-size:20px;filter:grayscale(1);opacity:.7}
+nav button.on{color:var(--acc)}
+nav button.on .ic{filter:none;opacity:1}
+.sheet{position:fixed;inset:0;background:var(--bg);z-index:30;overflow-y:auto;padding:calc(10px + env(safe-area-inset-top)) 12px calc(30px + env(safe-area-inset-bottom))}
+.sheet .inner{max-width:720px;margin:0 auto}
+.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.gallery img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px;cursor:pointer}
+.lb{position:fixed;inset:0;background:rgba(0,0,0,.94);z-index:40;display:flex;align-items:center;justify-content:center;padding:10px}
+.lb img{max-width:100%;max-height:100%;border-radius:8px}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:50;display:flex;align-items:center;justify-content:center;padding:16px}
+.mbox{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;max-width:420px;width:100%;line-height:1.5}
+.mbox .btns{margin-top:6px}
+.hidden{display:none!important}
+.seg{display:flex;gap:6px}
+.seg button{flex:1;padding:11px 6px;border-radius:10px;border:1px solid var(--line);background:var(--field);color:var(--text);font-size:15px;font-family:inherit;cursor:pointer}
+.seg button.on{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:600}
+.seg.ev button.on[data-v=teilweise]{background:#d4a017;border-color:#d4a017}
+.seg.ev button.on[data-v=nein]{background:var(--red);border-color:var(--red)}
+#toast{position:fixed;left:50%;bottom:calc(86px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--acc);color:#fff;padding:10px 16px;border-radius:20px;font-weight:600;font-size:14px;z-index:60;opacity:0;transition:opacity .25s;pointer-events:none;max-width:90%;text-align:center}
+#toast.show{opacity:1}
+.ppg{margin-top:8px;font-size:14px;color:var(--acc)}
+</style>
+</head>
+<body>
+<header><h1>🌿 Cannabis-Tagebuch</h1><div id="hdrSub"></div></header>
+<main>
+
+<!-- ÜBERSICHT -->
+<section id="t-home" class="tab on"></section>
+
+<!-- SESSION -->
+<section id="t-session" class="tab">
+  <div class="card">
+    <h2>Neue Session</h2>
+    <label for="s_dt">Datum &amp; Uhrzeit</label>
+    <input id="s_dt" type="datetime-local">
+    <label for="s_strain">Sorte</label>
+    <select id="s_strain"></select>
+    <div class="row">
+      <div><label for="s_g">Menge (g)</label><input id="s_g" inputmode="decimal" placeholder="z. B. 0,2" autocomplete="off"></div>
+      <div><label for="s_method">Methode</label>
+        <select id="s_method"><option>Vaporizer</option><option>Joint</option><option>Pfeife/Bong</option><option>Edible</option><option>Öl/Tropfen</option><option>Sonstiges</option></select></div>
+    </div>
+    <div id="s_cost" class="ppg"></div>
+    <label>Bewertung</label>
+    <div class="stars" id="s_stars"></div>
+    <label>Alleine oder mit anderen?</label>
+    <div class="seg" id="s_comp"><button type="button" data-act="comp" data-v="alone" class="on">Alleine</button><button type="button" data-act="comp" data-v="with">Mit anderen</button></div>
+    <div id="s_withWrap" class="hidden"><label for="s_with">Mit wem?</label>
+    <input id="s_with" list="peopleList" placeholder="z. B. Max, Lea" autocomplete="off"></div>
+    <label for="s_plan">Plan – das will ich erledigen</label>
+    <textarea id="s_plan" rows="2" placeholder="z. B. Zimmer aufräumen, Film schauen"></textarea>
+    <label for="s_note">Notizen</label>
+    <textarea id="s_note" rows="2"></textarea>
+    <button class="btn" id="s_save" type="button">Session speichern</button>
+    <div id="s_hint"></div>
+  </div>
+  <div id="s_open"></div>
+</section>
+
+<!-- EINKAUF -->
+<section id="t-buy" class="tab">
+  <div class="card">
+    <h2 id="p_title">Neuer Einkauf</h2>
+    <label class="chk"><input type="checkbox" id="p_init"> Schon vorhanden (kein neuer Kauf)</label>
+    <div id="p_initHint" class="hint n hidden">Für Vorrat, den du schon hast. Zählt zum Bestand, aber <b>nicht</b> zu deinen Ausgaben. Preis/Wert ist optional.</div>
+    <div class="row">
+      <div id="p_dateWrap"><label for="p_date">Datum</label><input id="p_date" type="date"></div>
+      <div><label for="p_type">Art</label>
+        <select id="p_type"><option value="">– wählen –</option><option>Blüte</option><option>Extrakt</option><option>Sonstiges</option></select></div>
+    </div>
+    <label for="p_strain">Sorte</label>
+    <input id="p_strain" list="strainList" placeholder="Name der Sorte" autocomplete="off">
+    <div id="p_known"></div>
+    <label for="p_gen">Genetik</label>
+    <select id="p_gen"><option value="">– wählen –</option><option>Indica</option><option>Indica-dominant</option><option>Hybrid</option><option>Sativa-dominant</option><option>Sativa</option></select>
+    <div class="row">
+      <div><label for="p_g" id="p_gLbl">Menge (g)</label><input id="p_g" inputmode="decimal" placeholder="z. B. 10" autocomplete="off"></div>
+      <div><label for="p_price" id="p_priceLbl">Preis (€)</label><input id="p_price" inputmode="decimal" placeholder="z. B. 89,90" autocomplete="off"></div>
+    </div>
+    <div id="p_haveWrap" class="hidden"><label for="p_have">Davon noch vorhanden (g)</label>
+    <input id="p_have" inputmode="decimal" placeholder="leer = alles noch da" autocomplete="off"></div>
+    <div id="p_ppg" class="ppg"></div>
+    <div class="row">
+      <div><label for="p_thc">THC %</label><input id="p_thc" inputmode="decimal" autocomplete="off"></div>
+      <div><label for="p_cbd">CBD %</label><input id="p_cbd" inputmode="decimal" autocomplete="off"></div>
+    </div>
+    <label for="p_terp">Terpene</label>
+    <input id="p_terp" placeholder="z. B. Myrcen, Limonen" autocomplete="off">
+    <label for="p_note">Notiz</label>
+    <textarea id="p_note" rows="2"></textarea>
+    <label>Fotos (max. 3)</label>
+    <div class="btns">
+      <button class="btn sec inline" type="button" id="p_camBtn">📷 Kamera</button>
+      <button class="btn sec inline" type="button" id="p_galBtn">🖼️ Galerie</button>
+    </div>
+    <input id="p_cam" type="file" accept="image/*" capture="environment" hidden>
+    <input id="p_gal" type="file" accept="image/*" multiple hidden>
+    <div class="photos" id="p_photos"></div>
+    <button class="btn" id="p_save" type="button">Einkauf speichern</button>
+    <button class="btn sec hidden" id="p_cancel" type="button">Bearbeiten abbrechen</button>
+  </div>
+  <div class="card"><h2>Alle Einkäufe</h2><div id="buyList"></div></div>
+</section>
+
+<!-- BESTAND -->
+<section id="t-stock" class="tab"></section>
+
+<!-- KALENDER -->
+<section id="t-cal" class="tab">
+  <div class="card">
+    <div class="calhead">
+      <button type="button" data-act="calPrev" aria-label="Vorheriger Monat">‹</button>
+      <b id="calTitle"></b>
+      <button type="button" data-act="calNext" aria-label="Nächster Monat">›</button>
+    </div>
+    <div class="cal" id="calGrid"></div>
+    <div class="legend">
+      <span><i style="background:rgba(111,207,151,.6)"></i>erlaubt</span>
+      <span><i style="background:#eceeed;border:1px solid #ccc"></i>Werktag</span>
+      <span><i style="background:rgba(235,87,87,.6)"></i>Sperrtag</span>
+      <span><i style="background:#e7c870"></i>📝 Klausur</span>
+      <span><i style="background:#c98a00;border-radius:50%;width:8px;height:8px"></i>Session</span>
+      <span><i style="border:2px solid #111"></i>heute</span>
+    </div>
+  </div>
+  <div id="dayDetail"></div>
+  <div class="card" id="examCard">
+    <h2>Klausur eintragen</h2>
+    <div class="row">
+      <div><label for="e_date">Datum</label><input id="e_date" type="date"></div>
+      <div><label for="e_subj">Fach</label><input id="e_subj" placeholder="z. B. Mathe" autocomplete="off"></div>
+    </div>
+    <button class="btn" id="e_save" type="button">Klausur speichern</button>
+    <h3>Kommende Klausuren</h3>
+    <div id="examList"></div>
+  </div>
+  <div class="card">
+    <h2>Regeln</h2>
+    <label class="chk"><input type="checkbox" id="r_we"> Nur am Wochenende konsumieren</label>
+    <label class="chk"><input type="checkbox" id="r_fri"> Freitag zählt zum Wochenende</label>
+    <label for="r_block">Sperrtage vor einer Klausur</label>
+    <input id="r_block" type="number" min="0" max="14" step="1" inputmode="numeric">
+  </div>
+</section>
+
+<!-- STATISTIK -->
+<section id="t-stats" class="tab">
+  <div id="statTiles" class="tiles"></div>
+  <div class="card"><h2>🏆 Leaderboard – mit wem am meisten</h2><div id="leader"></div></div>
+  <div class="card"><h2>Sessions pro Monat</h2><div id="chartSess"></div></div>
+  <div class="card"><h2>Ausgaben pro Monat</h2><div id="chartSpend"></div></div>
+  <div class="card"><h2>Sorten-Ranking</h2><div id="ranking"></div></div>
+  <div class="card"><h2>Alle Sessions</h2><div id="allSess"></div></div>
+  <div class="card">
+    <h2>Einstellungen</h2>
+    <label for="set_limit">Monatslimit (Sessions)</label>
+    <input id="set_limit" type="number" min="1" max="100" step="1" inputmode="numeric">
+    <h3>Speicher</h3>
+    <div id="storageInfo" class="mut"></div>
+    <h3>Backup</h3>
+    <div class="btns">
+      <button class="btn sec" type="button" id="b_export">JSON exportieren</button>
+      <button class="btn sec" type="button" id="b_importBtn">JSON importieren</button>
+    </div>
+    <div class="btns">
+      <button class="btn sec" type="button" id="b_paste">Backup als Text einfügen</button>
+    </div>
+    <input id="b_import" type="file" accept="application/json,.json" hidden>
+    <button class="btn sec" type="button" id="b_csv">CSV-Export (Excel)</button>
+    <button class="btn danger" type="button" id="b_wipe">Alle Daten löschen</button>
+  </div>
+</section>
+</main>
+
+<datalist id="strainList"></datalist>
+<datalist id="peopleList"></datalist>
+<datalist id="pharmList"></datalist>
+
+<nav id="nav">
+  <button type="button" data-tab="home" class="on"><span class="ic">🏠</span>Übersicht</button>
+  <button type="button" data-tab="session"><span class="ic">➕</span>Session</button>
+  <button type="button" data-tab="buy"><span class="ic">🛒</span>Einkauf</button>
+  <button type="button" data-tab="stock"><span class="ic">🫙</span>Bestand</button>
+  <button type="button" data-tab="cal"><span class="ic">📅</span>Kalender</button>
+  <button type="button" data-tab="stats"><span class="ic">📊</span>Statistik</button>
+</nav>
+
+<div id="sheet" class="sheet hidden"></div>
+<div id="lb" class="lb hidden"><img alt="Foto"></div>
+<div id="modal" class="modal hidden"><div class="mbox"><div id="mText"></div><div class="btns" id="mBtns"></div></div></div>
+<div id="toast"></div>
+
+<script>
+'use strict';
+/* ---------- Grundlagen ---------- */
+const KEY = 'cannaTagebuch.v1';
+const DEF_SETTINGS = { limit: 5, weekendOnly: true, fridayWeekend: false, blockDays: 1, nameMerges: [], nameSplits: [] };
+const METHODS = ['Vaporizer','Joint','Pfeife/Bong','Edible','Öl/Tropfen','Sonstiges'];
+const MONTHS = ['Januar','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember'];
+const MON_S = ['Jan','Feb','Mär','Apr','Mai','Jun','Jul','Aug','Sep','Okt','Nov','Dez'];
+
+const $ = s => document.querySelector(s);
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+function esc(v){ return String(v == null ? '' : v).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+function parseNum(v){
+  if (v == null) return null;
+  if (typeof v === 'number') return isFinite(v) ? v : null;
+  const t = String(v).trim().replace(/\s/g,'').replace(',', '.');
+  if (t === '') return null;
+  const x = Number(t);
+  return isFinite(x) ? x : null;
+}
+const EURF = new Intl.NumberFormat('de-DE', { style:'currency', currency:'EUR' });
+const eur = x => EURF.format(x || 0);
+const nf = (x, d = 2) => (x == null || !isFinite(x)) ? '–' : Number(x).toLocaleString('de-DE', { maximumFractionDigits: d });
+const gr = x => nf(x, 2) + ' g';
+const pct = x => x == null ? '–' : nf(x, 1) + ' %';
+const r3 = x => Math.round(x * 1000) / 1000;
+
+/* Datum – immer lokale Zeit */
+const pad = n => String(n).padStart(2, '0');
+const ymd = d => d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+const today = () => ymd(new Date());
+const pd = s => { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d); };
+const addD = (s, n) => { const d = pd(s); d.setDate(d.getDate() + n); return ymd(d); };
+const diffD = (a, b) => Math.round((pd(b) - pd(a)) / 864e5);
+const nowDT = () => { const d = new Date(); return ymd(d) + 'T' + pad(d.getHours()) + ':' + pad(d.getMinutes()); };
+const isDate = s => typeof s === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(s) && !isNaN(pd(s));
+const fmtDate = s => pd(s).toLocaleDateString('de-DE', { weekday:'short', day:'2-digit', month:'2-digit', year:'numeric' });
+const fmtDateS = s => pd(s).toLocaleDateString('de-DE', { day:'2-digit', month:'2-digit', year:'2-digit' });
+const fmtDT = dt => fmtDate(dt.slice(0, 10)) + ', ' + dt.slice(11, 16) + ' Uhr';
+const monthName = mk => MONTHS[+mk.slice(5, 7) - 1] + ' ' + mk.slice(0, 4);
+const daysWord = n => n === 0 ? 'heute' : n === 1 ? 'morgen' : n === -1 ? 'gestern' : n > 0 ? `in ${n} Tagen` : `vor ${-n} Tagen`;
+
+/* ---------- Speicher ---------- */
+function normalize(d){
+  d = (d && typeof d === 'object') ? d : {};
+  const arr = x => Array.isArray(x) ? x : [];
+  const str = v => v == null ? '' : String(v);
+  const num = v => parseNum(v);
+  const out = { purchases: [], sessions: [], exams: [], settings: Object.assign({}, DEF_SETTINGS) };
+  arr(d.purchases).forEach(p => {
+    if (!p || typeof p !== 'object') return;
+    out.purchases.push({
+      id: str(p.id) || uid(), date: isDate(p.date) ? p.date : today(),
+      strain: str(p.strain).trim() || 'Unbekannt', type: str(p.type) || 'Blüte', genetics: str(p.genetics),
+      grams: Math.max(0, num(p.grams) || 0), price: Math.max(0, num(p.price) || 0),
+      thc: num(p.thc), cbd: num(p.cbd), maker: str(p.maker), batch: str(p.batch),
+      terpenes: str(p.terpenes), pharmacy: str(p.pharmacy), note: str(p.note),
+      photos: arr(p.photos).filter(x => typeof x === 'string' && x.startsWith('data:image/')).slice(0, 3),
+      initial: p.initial === true, pre: Math.min(Math.max(0, num(p.pre) || 0), Math.max(0, num(p.grams) || 0))
+    });
+  });
+  arr(d.sessions).forEach(s => {
+    if (!s || typeof s !== 'object') return;
+    let dt = str(s.dt || s.datetime || s.date);
+    if (/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}/.test(dt)) dt = dt.slice(0, 16);
+    else if (isDate(dt)) dt = dt + 'T12:00';
+    else dt = nowDT();
+    const rating = Math.round(num(s.rating) || 0);
+    const clamp = v => { const x = num(v); return x == null ? null : Math.min(10, Math.max(0, x)); };
+    out.sessions.push({
+      id: str(s.id) || uid(), dt, strain: str(s.strain).trim(), grams: Math.max(0, num(s.grams) || 0),
+      method: METHODS.includes(s.method) ? s.method : (str(s.method) || 'Sonstiges'),
+      rating: Math.min(5, Math.max(0, rating)), symptom: str(s.symptom),
+      before: clamp(s.before), after: clamp(s.after), note: str(s.note),
+      company: s.company === 'with' ? 'with' : 'alone', with: str(s.with), plan: str(s.plan),
+      planStatus: ['ja','teilweise','nein'].includes(s.planStatus) ? s.planStatus : '', planNote: str(s.planNote)
+    });
+  });
+  arr(d.exams).forEach(e => {
+    if (!e || typeof e !== 'object' || !isDate(e.date)) return;
+    out.exams.push({ id: str(e.id) || uid(), date: e.date, subject: str(e.subject).trim() || 'Klausur' });
+  });
+  const st = d.settings && typeof d.settings === 'object' ? d.settings : {};
+  const lim = Math.round(num(st.limit));
+  if (lim >= 1) out.settings.limit = lim;
+  if (typeof st.weekendOnly === 'boolean') out.settings.weekendOnly = st.weekendOnly;
+  if (typeof st.fridayWeekend === 'boolean') out.settings.fridayWeekend = st.fridayWeekend;
+  const pairs = x => arr(x).filter(p => Array.isArray(p) && p.length === 2 && typeof p[0] === 'string' && typeof p[1] === 'string');
+  out.settings.nameMerges = pairs(st.nameMerges); out.settings.nameSplits = pairs(st.nameSplits);
+  const bd = Math.round(num(st.blockDays));
+  if (bd >= 0 && st.blockDays != null) out.settings.blockDays = Math.min(14, bd);
+  return out;
+}
+function load(){ try { const raw = localStorage.getItem(KEY); return normalize(raw ? JSON.parse(raw) : {}); } catch (e) { return normalize({}); } }
+function save(){ try { localStorage.setItem(KEY, JSON.stringify(data)); return true; } catch (e) { return false; } }
+let data = load();
+
+/* ---------- Logik ---------- */
+function dayStatus(ds){
+  const st = data.settings, wd = pd(ds).getDay();
+  const weekend = wd === 0 || wd === 6 || (st.fridayWeekend && wd === 5);
+  const exams = data.exams.filter(e => e.date === ds);
+  const blocks = data.exams.filter(e => { const k = diffD(ds, e.date); return k >= 1 && k <= st.blockDays; });
+  const workday = st.weekendOnly && !weekend;
+  const free = !exams.length && !blocks.length && !workday;
+  const kind = exams.length ? 'exam' : blocks.length ? 'block' : workday ? 'work' : 'free';
+  return { weekend, exams, blocks, workday, free, kind };
+}
+const sessOfMonth = mk => data.sessions.filter(s => s.dt.slice(0, 7) === mk);
+const skey = n => String(n || '').trim().toLowerCase();
+const sortP = arr => [...arr].sort((a, b) => a.date.localeCompare(b.date));
+const sortS = arr => [...arr].sort((a, b) => b.dt.localeCompare(a.dt));
+
+function getStrains(){
+  const m = new Map();
+  for (const p of sortP(data.purchases)) {
+    const k = skey(p.strain);
+    let o = m.get(k);
+    if (!o) { o = { key: k, name: p.strain.trim(), purchases: [], sessions: [], bought: 0, cost: 0 }; m.set(k, o); }
+    o.purchases.push(p); o.bought += p.grams; o.last = p;
+    if (!(p.initial && !(p.price > 0))) { o.cost += p.price; o.pricedG = (o.pricedG || 0) + p.grams; }
+  }
+  for (const s of data.sessions) { const o = m.get(skey(s.strain)); if (o) o.sessions.push(s); }
+  for (const o of m.values()) {
+    o.sessUsed = o.sessions.reduce((a, s) => a + s.grams, 0);
+    o.pre = o.purchases.reduce((a, p) => a + (p.pre || 0), 0);
+    o.used = o.sessUsed + o.pre;
+    o.left = r3(o.bought - o.used);
+    o.ppg = o.pricedG > 0 ? o.cost / o.pricedG : 0;
+    o.value = Math.max(0, o.left) * o.ppg;
+    o.avgAmt = o.sessions.length ? o.sessUsed / o.sessions.length : null;
+    const rated = o.sessions.filter(s => s.rating > 0);
+    o.avgRating = rated.length ? rated.reduce((a, s) => a + s.rating, 0) / rated.length : null;
+    const ev = o.sessions.filter(s => s.plan && s.planStatus);
+    o.planEval = ev.length; o.planDone = ev.filter(s => s.planStatus === 'ja').length;
+    o.withCnt = o.sessions.filter(s => s.company === 'with').length;
+    const withPh = [...o.purchases].reverse().find(p => p.photos.length);
+    o.photo = withPh ? withPh.photos[0] : null;
+    const tp = [...o.purchases].reverse().find(p => p.terpenes);
+    o.terpenes = tp ? tp.terpenes : '';
+  }
+  return m;
+}
+function globalAvgAmt(){ const n = data.sessions.length; return n ? data.sessions.reduce((a, s) => a + s.grams, 0) / n : null; }
+function sessCost(s, strains){ const o = strains.get(skey(s.strain)); return o ? s.grams * o.ppg : 0; }
+function reach(left, avg){ return (avg && avg > 0) ? Math.floor(left / avg + 1e-9) : null; }
+
+/* ---------- UI-Helfer ---------- */
+let toastT;
+function toast(msg){ const t = $('#toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('show'), 2200); }
+function ask(html, okText = 'OK', cancelText = 'Abbrechen', danger = false){
+  return new Promise(res => {
+    $('#mText').innerHTML = html;
+    const b = $('#mBtns'); b.innerHTML = '';
+    const mk = (txt, cls, val) => { const x = document.createElement('button'); x.type = 'button'; x.className = 'btn ' + cls; x.textContent = txt; x.onclick = () => { $('#modal').classList.add('hidden'); res(val); }; b.appendChild(x); };
+    if (cancelText) mk(cancelText, 'sec', false);
+    mk(okText, danger ? 'danger' : '', true);
+    $('#modal').classList.remove('hidden');
+  });
+}
+const notify = html => ask(html, 'OK', null);
+function stars(r){ return r > 0 ? '★'.repeat(r) + '☆'.repeat(5 - r) : '–'; }
+function thumbHtml(src){ return src ? `<img class="thumb" src="${esc(src)}" alt="">` : `<div class="thumb">🌿</div>`; }
+function choose(html, buttons){
+  return new Promise(res => {
+    $('#mText').innerHTML = html;
+    const b = $('#mBtns'); b.innerHTML = '';
+    buttons.forEach(([txt, val, cls]) => { const x = document.createElement('button'); x.type = 'button'; x.className = 'btn ' + (cls || ''); x.textContent = txt;
+      x.onclick = () => { $('#modal').classList.add('hidden'); res(val); }; b.appendChild(x); });
+    $('#modal').classList.remove('hidden');
+  });
+}
+async function exportFile(name, content, type, what){
+  let file = null; try { file = new File([content], name, { type }); } catch (e) {}
+  const canShare = !!(file && navigator.canShare && navigator.canShare({ files: [file] }));
+  const opts = [];
+  if (canShare) opts.push(['📤 Teilen / In Dateien sichern', 'share', '']);
+  opts.push(['⬇️ Herunterladen', 'dl', canShare ? 'sec' : '']);
+  opts.push(['📋 Als Text kopieren', 'copy', 'sec']);
+  opts.push(['Abbrechen', null, 'sec']);
+  const c = await choose(`<b>${esc(what)} exportieren</b><br><span class="mut">Wenn „Herunterladen“ nicht klappt, nimm „Teilen“ oder „Als Text kopieren“.</span>`, opts);
+  if (c === 'share') {
+    try { await navigator.share({ files: [file], title: name }); }
+    catch (e) { if (e && e.name !== 'AbortError') { notify('Teilen hat nicht geklappt. Versuch „Als Text kopieren“.'); } }
+  } else if (c === 'dl') download(name, content, type);
+  else if (c === 'copy') showText(content);
+}
+function showText(content){
+  $('#mText').innerHTML = '<b>Text kopieren</b><br><span class="mut">Alles markieren, kopieren und z. B. in einer Notiz oder Datei speichern.</span><textarea id="cpText" rows="8" readonly style="margin-top:10px;font-size:12px"></textarea>';
+  $('#cpText').value = content;
+  const b = $('#mBtns'); b.innerHTML = '';
+  const cp = document.createElement('button'); cp.type = 'button'; cp.className = 'btn'; cp.textContent = 'Kopieren';
+  cp.onclick = async () => {
+    const ta = $('#cpText'); ta.focus(); ta.select(); ta.setSelectionRange(0, ta.value.length);
+    let ok = false;
+    try { await navigator.clipboard.writeText(ta.value); ok = true; } catch (e) { try { ok = document.execCommand('copy'); } catch (e2) {} }
+    toast(ok ? 'Kopiert' : 'Bitte manuell kopieren');
+  };
+  const cl = document.createElement('button'); cl.type = 'button'; cl.className = 'btn sec'; cl.textContent = 'Schließen';
+  cl.onclick = () => $('#modal').classList.add('hidden');
+  b.append(cl, cp); $('#modal').classList.remove('hidden');
+}
+function download(name, content, type){
+  const blob = new Blob([content], { type });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob); a.download = name;
+  document.body.appendChild(a); a.click();
+  setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+}
+
+/* ---------- Navigation ---------- */
+let curTab = 'home';
+function show(tab){
+  curTab = tab;
+  document.querySelectorAll('.tab').forEach(s => s.classList.toggle('on', s.id === 't-' + tab));
+  document.querySelectorAll('#nav button').forEach(b => b.classList.toggle('on', b.dataset.tab === tab));
+  window.scrollTo(0, 0);
+  renderTab();
+}
+function renderTab(){
+  $('#hdrSub').textContent = new Date().toLocaleDateString('de-DE', { weekday:'long', day:'numeric', month:'long', year:'numeric' });
+  fillDatalists();
+  ({ home: renderHome, session: renderSession, buy: renderBuy, stock: renderStock, cal: renderCal, stats: renderStats })[curTab]();
+}
+document.querySelectorAll('#nav button').forEach(b => b.addEventListener('click', () => show(b.dataset.tab)));
+
+function fillDatalists(){
+  const strains = [...getStrains().values()].map(o => o.name);
+  $('#strainList').innerHTML = strains.map(n => `<option value="${esc(n)}">`).join('');
+  const pl = getPeople().map(p => p.name);
+  $('#peopleList').innerHTML = pl.map(n => `<option value="${esc(n)}">`).join('') + (pl.length > 1 ? `<option value="${esc(pl.join(', '))}">` : '');
+  const ph = new Set(); data.purchases.forEach(p => p.pharmacy && ph.add(p.pharmacy));
+  $('#pharmList').innerHTML = [...ph].map(n => `<option value="${esc(n)}">`).join('');
+}
+
+/* ---------- Listen-Einträge ---------- */
+function sessionItem(s, strains, withDel){
+  const o = strains.get(skey(s.strain));
+  const name = o ? o.name : s.strain;
+  const comp = s.company === 'with' ? '👥 mit ' + (esc(s.with) || 'anderen') : '👤 alleine';
+  const planTxt = s.plan ? `<br>📋 ${esc(s.plan)}<br>` + (s.planStatus ? `${PLAN_LBL[s.planStatus]}${s.planNote ? ' – <i>' + esc(s.planNote) + '</i>' : ''}` : '<span class="pill">Auswertung offen</span>') : '';
+  return `<div class="item">${thumbHtml(o && o.photo)}
+    <div class="body"><div class="t">${esc(name)} · ${gr(s.grams)}</div>
+    <div class="d">${fmtDT(s.dt)}<br>${esc(s.method)} · <span style="color:var(--yel)">${stars(s.rating)}</span> · ${eur(sessCost(s, strains))}
+<br>${comp}${planTxt}${s.note ? '<br><i>' + esc(s.note) + '</i>' : ''}</div></div>
+    ${withDel ? `<button class="del" type="button" data-act="delS" data-id="${esc(s.id)}">Löschen</button>` : ''}</div>`;
+}
+function purchaseItem(p, withDel, withEdit = true){
+  const ppg = p.grams > 0 ? p.price / p.grams : 0;
+  const parts = [esc(p.type), p.genetics && esc(p.genetics), p.initial && p.pre > 0 ? `${gr(p.grams)} insgesamt, davon ${gr(p.grams - p.pre)} noch da` : gr(p.grams), p.initial && !(p.price > 0) ? 'ohne Preis' : (p.initial ? 'Wert ' : '') + eur(p.price), !(p.initial && !(p.price > 0)) && eur(ppg) + '/g'].filter(Boolean).join(' · ');
+  const extra = [
+    `THC ${pct(p.thc)} · CBD ${pct(p.cbd)}`,
+    p.maker && 'Hersteller: ' + esc(p.maker), p.batch && 'Charge: ' + esc(p.batch),
+    p.terpenes && 'Terpene: ' + esc(p.terpenes), p.pharmacy && 'Apotheke: ' + esc(p.pharmacy),
+    p.photos.length && `📷 ${p.photos.length} Foto${p.photos.length > 1 ? 's' : ''}`,
+    p.note && '<i>' + esc(p.note) + '</i>'
+  ].filter(Boolean).join('<br>');
+  return `<div class="item">${thumbHtml(p.photos[0])}
+    <div class="body"><div class="t">${esc(p.strain)}${p.initial ? ' <span class="pill">Vorrat</span>' : ''}</div><div class="d">${p.initial ? 'Vorhandener Vorrat' : fmtDate(p.date)}<br>${parts}<br>${extra}</div></div>
+    <div style="display:flex;flex-direction:column;gap:6px">${withEdit ? `<button class="del" style="color:var(--acc)" type="button" data-act="editP" data-id="${esc(p.id)}">Bearbeiten</button>` : ''}${withDel ? `<button class="del" type="button" data-act="delP" data-id="${esc(p.id)}">Löschen</button>` : ''}</div></div>`;
+}
+
+/* ---------- ÜBERSICHT ---------- */
+function renderHome(){
+  const t = today(), st = dayStatus(t), L = data.settings.limit, mk = t.slice(0, 7);
+  const cnt = sessOfMonth(mk).length;
+  const strains = getStrains();
+  let cls, title, sub;
+  if (st.exams.length) { cls = 'red'; title = '📝 Klausurtag'; sub = 'Heute: ' + st.exams.map(e => esc(e.subject)).join(', '); }
+  else if (st.blocks.length) { cls = 'red'; title = '⛔ Sperrtag'; sub = st.blocks.map(e => `Klausur „${esc(e.subject)}“ am ${fmtDate(e.date)}`).join('<br>'); }
+  else if (cnt >= L) { cls = 'yel'; title = '⚠️ Limit erreicht'; sub = `${cnt}/${L} Sessions in diesem Monat`; }
+  else if (st.workday) { cls = 'gray'; title = '💼 Werktag'; sub = 'Konsum nur am Wochenende geplant'; }
+  else { cls = 'green'; title = '✅ Freier Tag'; sub = 'Heute wäre eine Session erlaubt'; }
+
+  let nextFree = null;
+  for (let i = 1; i <= 400; i++) { const ds = addD(t, i); if (dayStatus(ds).free && sessOfMonth(ds.slice(0, 7)).length < L) { nextFree = ds; break; } }
+  const upcoming = data.exams.filter(e => e.date >= t).sort((a, b) => a.date.localeCompare(b.date));
+  const ne = upcoming[0];
+  const meta = [
+    nextFree ? `Nächster freier Tag: <b>${fmtDate(nextFree)}</b> (${daysWord(diffD(t, nextFree))})` : 'Kein freier Tag in Sicht',
+    ne ? `Nächste Klausur: <b>${esc(ne.subject)}</b> ${diffD(t, ne.date) === 0 ? 'heute' : diffD(t, ne.date) === 1 ? 'morgen' : `in ${diffD(t, ne.date)} Tagen`}` : 'Keine Klausur eingetragen'
+  ].join('<br>');
+
+  // Ring
+  const R = 46, C = 2 * Math.PI * R, prog = Math.min(cnt / L, 1);
+  const col = cnt > L ? 'var(--red)' : cnt === L ? 'var(--yel)' : 'var(--acc)';
+  const ring = `<svg width="120" height="120" viewBox="0 0 120 120" aria-label="${cnt} von ${L} Sessions">
+    <circle cx="60" cy="60" r="${R}" fill="none" stroke="#e1e6e3" stroke-width="11"/>
+    <circle cx="60" cy="60" r="${R}" fill="none" stroke="${col}" stroke-width="11" stroke-linecap="round"
+      stroke-dasharray="${C * prog} ${C}" transform="rotate(-90 60 60)"/>
+    <text x="60" y="62" text-anchor="middle" fill="${col}" font-size="26" font-weight="700" font-family="system-ui">${cnt}/${L}</text>
+    <text x="60" y="80" text-anchor="middle" fill="#5c6662" font-size="11" font-family="system-ui">Sessions</text></svg>`;
+  let freeLeft = 0; const end = new Date(pd(t).getFullYear(), pd(t).getMonth() + 1, 0).getDate();
+  for (let d = pd(t).getDate(); d <= end; d++) if (dayStatus(mk + '-' + pad(d)).free) freeLeft++;
+  const last = sortS(data.sessions)[0];
+  const lastTxt = last ? (() => { const n = diffD(last.dt.slice(0, 10), t); return n === 0 ? 'Letzte Session: heute' : n === 1 ? 'Letzte Session: gestern' : `Letzte Session vor ${n} Tagen`; })() : 'Noch keine Session erfasst';
+
+  // Bestand
+  let left = 0, value = 0;
+  strains.forEach(o => { if (o.left > 0) { left += o.left; value += o.value; } });
+  const avg = globalAvgAmt(), rch = reach(left, avg);
+  const spentM = data.purchases.filter(p => !p.initial && p.date.slice(0, 7) === mk).reduce((a, p) => a + p.price, 0);
+  const lastS = sortS(data.sessions).slice(0, 3);
+  const openPlans = data.sessions.filter(s => s.plan && !s.planStatus).length;
+
+  $('#t-home').innerHTML = `
+    <div class="today ${cls}"><div class="mut small">Heute</div><div class="big">${title}</div><div class="sub">${sub}</div><div class="meta">${meta}</div></div>
+    <div class="card"><div class="ringwrap">${ring}<div>
+      <div><b>${monthName(mk)}</b></div>
+      <div class="mut" style="margin-top:4px">Noch ${Math.max(0, L - cnt)} Session${L - cnt === 1 ? '' : 's'} · ${freeLeft} freie Tag${freeLeft === 1 ? '' : 'e'} übrig diesen Monat</div>
+      <div class="mut" style="margin-top:6px">${lastTxt}</div></div></div></div>
+    <div class="tiles">
+      <div class="tile"><span>Vorrätig</span><b>${gr(left)}</b></div>
+      <div class="tile"><span>Restwert</span><b>${eur(value)}</b></div>
+      <div class="tile"><span>Reichweite</span><b>${rch == null ? '–' : '≈ ' + rch + ' Sessions'}</b></div>
+      <div class="tile"><span>Ausgaben ${MON_S[+mk.slice(5) - 1]}</span><b>${eur(spentM)}</b></div>
+    </div>
+    ${openPlans ? `<div class="hint y" data-act="goSession" style="cursor:pointer">📋 ${openPlans} Plan-Auswertung${openPlans > 1 ? 'en' : ''} offen – antippen zum Auswerten</div>` : ''}
+    <div class="card"><h2>Letzte Sessions</h2>${lastS.length ? lastS.map(s => sessionItem(s, strains, false)).join('') : '<div class="mut">Noch keine Sessions.</div>'}</div>`;
+}
+
+/* ---------- SESSION ---------- */
+let sRating = 0;
+function renderStars(){ $('#s_stars').innerHTML = [1,2,3,4,5].map(i => `<button type="button" data-act="star" data-v="${i}" class="${i <= sRating ? 'on' : ''}" aria-label="${i} Sterne">★</button>`).join(''); }
+function renderSession(){
+  if (!$('#s_dt').value) $('#s_dt').value = nowDT();
+  const strains = getStrains(), prev = $('#s_strain').value;
+  const avail = [...strains.values()].filter(o => o.left > 0.0005).sort((a, b) => a.name.localeCompare(b.name, 'de'));
+  $('#s_strain').innerHTML = avail.length
+    ? '<option value="">– Sorte wählen –</option>' + avail.map(o => `<option value="${esc(o.key)}">${esc(o.name)} – ${gr(o.left)} übrig</option>`).join('')
+    : '<option value="">Kein Bestand – erst Einkauf erfassen</option>';
+  if (avail.some(o => o.key === prev)) $('#s_strain').value = prev;
+  renderStars(); updSessHint(); updSessCost(); renderOpenPlans();
+}
+function updSessCost(){
+  const o = getStrains().get($('#s_strain').value), g = parseNum($('#s_g').value);
+  $('#s_cost').textContent = (o && g > 0) ? `Kosten: ${eur(g * o.ppg)} (Ø ${eur(o.ppg)}/g)` : '';
+}
+function sessWarnings(ds){
+  const st = dayStatus(ds), L = data.settings.limit, c = sessOfMonth(ds.slice(0, 7)).length, w = [];
+  st.blocks.forEach(e => w.push(`⛔ <b>Sperrtag</b> – Klausur „${esc(e.subject)}“ am ${fmtDate(e.date)}`));
+  st.exams.forEach(e => w.push(`📝 <b>Klausurtag</b> – ${esc(e.subject)}`));
+  if (st.workday) w.push('💼 <b>Kein Wochenende</b> – Werktag');
+  if (c >= L) w.push(`⚠️ <b>Monatslimit erreicht</b> – das wäre Session ${c + 1} von ${L}`);
+  return { w, c, L, st };
+}
+function updSessHint(){
+  const v = $('#s_dt').value;
+  if (!v) { $('#s_hint').innerHTML = ''; return; }
+  const ds = v.slice(0, 10), { w, c, L, st } = sessWarnings(ds);
+  const cnt = `Session ${c + 1} von ${L} im ${MONTHS[+ds.slice(5, 7) - 1]}`;
+  if (w.length) $('#s_hint').innerHTML = `<div class="hint ${st.blocks.length || st.exams.length || c >= L ? 'r' : 'y'}">${w.join('<br>')}<br>${cnt}</div>`;
+  else $('#s_hint').innerHTML = `<div class="hint g">✅ Freier Tag (${fmtDate(ds)})<br>${cnt}</div>`;
+}
+$('#s_dt').addEventListener('input', updSessHint);
+$('#s_strain').addEventListener('change', updSessCost);
+$('#s_g').addEventListener('input', updSessCost);
+let sComp = 'alone';
+const PLAN_LBL = { ja: '✅ erreicht', teilweise: '🟡 teilweise erreicht', nein: '❌ nicht erreicht' };
+function setComp(v){ sComp = v; document.querySelectorAll('#s_comp button').forEach(b => b.classList.toggle('on', b.dataset.v === v)); $('#s_withWrap').classList.toggle('hidden', v !== 'with'); }
+const evSel = {};
+function renderOpenPlans(){
+  const strains = getStrains();
+  const open = sortS(data.sessions.filter(s => s.plan && !s.planStatus));
+  $('#s_open').innerHTML = open.map(s => {
+    const o = strains.get(skey(s.strain));
+    return `<div class="card" id="ev-${esc(s.id)}"><h2>Plan auswerten</h2>
+      <div class="mut">${fmtDT(s.dt)} · ${esc(o ? o.name : s.strain)}</div>
+      <div class="hint n">📋 ${esc(s.plan)}</div>
+      <label>Erreicht?</label>
+      <div class="seg ev">${['ja','teilweise','nein'].map(v => `<button type="button" data-act="evSt" data-id="${esc(s.id)}" data-v="${v}" class="${evSel[s.id] === v ? 'on' : ''}">${{ ja: 'Ja', teilweise: 'Teilweise', nein: 'Nein' }[v]}</button>`).join('')}</div>
+      <label for="evn-${esc(s.id)}">Was hast du stattdessen gemacht? / Notiz</label>
+      <textarea id="evn-${esc(s.id)}" rows="2"></textarea>
+      <button class="btn" type="button" data-act="evSave" data-id="${esc(s.id)}">Auswertung speichern</button></div>`;
+  }).join('');
+}
+$('#s_save').addEventListener('click', async () => {
+  const dt = $('#s_dt').value, k = $('#s_strain').value, g = parseNum($('#s_g').value);
+  const o = getStrains().get(k);
+  if (!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}/.test(dt)) return notify('Bitte Datum und Uhrzeit angeben.');
+  if (!o) return notify('Bitte eine Sorte mit Bestand wählen.');
+  if (!(g > 0)) return notify('Bitte eine gültige Menge in Gramm eingeben (z. B. 0,2).');
+  if (g > o.left + 1e-9) return notify(`Die Menge ist größer als der Bestand.<br>Von <b>${esc(o.name)}</b> sind nur noch ${gr(o.left)} übrig.`);
+  const { w } = sessWarnings(dt.slice(0, 10));
+  if (w.length && !(await ask(`<b>Bitte beachten:</b><br><br>${w.join('<br>')}<br><br>Trotzdem speichern?`, 'Trotzdem speichern'))) return;
+  const s = { id: uid(), dt: dt.slice(0, 16), strain: o.name, grams: r3(g), method: $('#s_method').value, rating: sRating,
+    company: sComp, with: sComp === 'with' ? $('#s_with').value.trim() : '', plan: $('#s_plan').value.trim(), planStatus: '', planNote: '',
+    note: $('#s_note').value.trim() };
+  data.sessions.push(s);
+  if (!save()) { data.sessions.pop(); return notify('Speichern fehlgeschlagen – der Speicher ist voll. Lösche alte Fotos oder mach ein Backup.'); }
+  $('#s_g').value = ''; $('#s_note').value = ''; $('#s_plan').value = ''; $('#s_with').value = ''; sRating = 0; setComp('alone');
+  $('#s_dt').value = nowDT();
+  toast('Session gespeichert');
+  renderSession();
+  if (s.plan) { const c = document.getElementById('ev-' + s.id); if (c) c.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+});
+
+/* ---------- EINKAUF ---------- */
+let pPhotos = [];
+function renderBuy(){
+  if (!$('#p_date').value) $('#p_date').value = today();
+  renderPhotoPrev(); updPpg();
+  const list = sortP(data.purchases).reverse();
+  $('#buyList').innerHTML = list.length ? list.map(p => purchaseItem(p, true)).join('') : '<div class="mut">Noch keine Einkäufe.</div>';
+}
+function updPpg(){
+  const g = parseNum($('#p_g').value), pr = parseNum($('#p_price').value);
+  $('#p_ppg').textContent = (g > 0 && pr != null) ? `= ${eur(pr / g)} pro Gramm` : '';
+}
+function updInitMode(){
+  const on = $('#p_init').checked;
+  const ed = !!editId;
+  $('#p_title').textContent = ed ? (on ? 'Vorrat bearbeiten' : 'Einkauf bearbeiten') : (on ? 'Vorhandenen Bestand eintragen' : 'Neuer Einkauf');
+  $('#p_gLbl').textContent = on ? 'Insgesamt (g)' : 'Menge (g)';
+  $('#p_haveWrap').classList.toggle('hidden', !on);
+  $('#p_cancel').classList.toggle('hidden', !ed);
+  $('#p_priceLbl').textContent = on ? 'Wert in € (optional)' : 'Preis (€)';
+  $('#p_initHint').classList.toggle('hidden', !on);
+  $('#p_dateWrap').classList.toggle('hidden', on);
+  $('#p_save').textContent = ed ? 'Änderungen speichern' : on ? 'Vorrat speichern' : 'Einkauf speichern';
+}
+$('#p_init').addEventListener('change', updInitMode);
+$('#p_g').addEventListener('input', updPpg);
+$('#p_price').addEventListener('input', updPpg);
+function checkKnownStrain(){
+  if (editId) return;
+  const k = skey($('#p_strain').value);
+  const o = k ? getStrains().get(k) : null;
+  if (!o) { $('#p_known').innerHTML = ''; return; }
+  const l = o.last;
+  const fill = (id, val) => { const el = $(id); if (!el.value && val != null && val !== '') el.value = typeof val === 'number' ? String(val).replace('.', ',') : val; };
+  fill('#p_type', l.type); fill('#p_gen', l.genetics); fill('#p_thc', l.thc); fill('#p_cbd', l.cbd);
+  fill('#p_terp', l.terpenes);
+  $('#p_known').innerHTML = `<div class="hint y">Bekannte Sorte „${esc(o.name)}“ – Daten vom letzten Kauf (${fmtDateS(l.date)}) übernommen.<br><b>THC/CBD bitte prüfen, Charge kann abweichen.</b></div>`;
+}
+$('#p_strain').addEventListener('change', checkKnownStrain);
+$('#p_strain').addEventListener('blur', checkKnownStrain);
+
+function compress(file){
+  return new Promise((res, rej) => {
+    const url = URL.createObjectURL(file), img = new Image();
+    img.onload = () => {
+      try {
+        const sc = Math.min(1, 900 / Math.max(img.naturalWidth, img.naturalHeight));
+        const c = document.createElement('canvas');
+        c.width = Math.max(1, Math.round(img.naturalWidth * sc)); c.height = Math.max(1, Math.round(img.naturalHeight * sc));
+        const ctx = c.getContext('2d'); ctx.fillStyle = '#111915'; ctx.fillRect(0, 0, c.width, c.height);
+        ctx.drawImage(img, 0, 0, c.width, c.height);
+        URL.revokeObjectURL(url); res(c.toDataURL('image/jpeg', 0.7));
+      } catch (e) { URL.revokeObjectURL(url); rej(e); }
+    };
+    img.onerror = () => { URL.revokeObjectURL(url); rej(new Error('img')); };
+    img.src = url;
+  });
+}
+async function addFiles(files){
+  for (const f of files) {
+    if (pPhotos.length >= 3) { toast('Maximal 3 Fotos'); break; }
+    try { pPhotos.push(await compress(f)); } catch (e) { toast('Foto konnte nicht geladen werden'); }
+  }
+  renderPhotoPrev();
+}
+function renderPhotoPrev(){
+  $('#p_photos').innerHTML = pPhotos.map((src, i) => `<div class="ph"><img src="${esc(src)}" alt=""><button type="button" data-act="rmPhoto" data-i="${i}" aria-label="Foto entfernen">✕</button></div>`).join('');
+}
+$('#p_camBtn').addEventListener('click', () => $('#p_cam').click());
+$('#p_galBtn').addEventListener('click', () => $('#p_gal').click());
+['#p_cam', '#p_gal'].forEach(id => $(id).addEventListener('change', async e => { await addFiles([...e.target.files]); e.target.value = ''; }));
+
+let editId = null;
+function resetBuyForm(){
+  ['#p_strain','#p_g','#p_have','#p_price','#p_thc','#p_cbd','#p_terp','#p_note'].forEach(id => $(id).value = '');
+  $('#p_type').value = ''; $('#p_gen').value = ''; $('#p_known').innerHTML = ''; pPhotos = [];
+  $('#p_date').value = today(); editId = null; $('#p_init').checked = false; updInitMode(); renderPhotoPrev(); updPpg();
+}
+function startEdit(id){
+  const p = data.purchases.find(x => x.id === id); if (!p) return;
+  closeSheet(); editId = id;
+  const num2 = v => v == null ? '' : String(v).replace('.', ',');
+  $('#p_init').checked = p.initial; $('#p_date').value = p.date; $('#p_strain').value = p.strain; $('#p_type').value = p.type; $('#p_gen').value = p.genetics;
+  $('#p_g').value = num2(p.grams); $('#p_have').value = p.initial ? num2(r3(p.grams - (p.pre || 0))) : '';
+  $('#p_price').value = p.initial && !(p.price > 0) ? '' : num2(p.price); $('#p_thc').value = num2(p.thc); $('#p_cbd').value = num2(p.cbd);
+  $('#p_terp').value = p.terpenes; $('#p_note').value = p.note; pPhotos = p.photos.slice(); $('#p_known').innerHTML = '';
+  show('buy'); updInitMode();
+}
+$('#p_cancel').addEventListener('click', () => { resetBuyForm(); toast('Bearbeiten abgebrochen'); });
+$('#p_save').addEventListener('click', () => {
+  const old = editId ? data.purchases.find(x => x.id === editId) : null;
+  const date = $('#p_init').checked ? (old ? old.date : today()) : $('#p_date').value, raw = $('#p_strain').value.trim();
+  const g = parseNum($('#p_g').value), price = parseNum($('#p_price').value);
+  const thc = parseNum($('#p_thc').value), cbd = parseNum($('#p_cbd').value);
+  if (!isDate(date)) return notify('Bitte ein Datum angeben.');
+  if (!raw) return notify('Bitte eine Sorte angeben.');
+  if (!(g > 0)) return notify('Bitte eine gültige Menge in Gramm eingeben.');
+  const init = $('#p_init').checked;
+  if ($('#p_price').value.trim() && (price == null || price < 0)) return notify('Bitte einen gültigen Preis eingeben (z. B. 89,90).');
+  if (!init && price == null) return notify('Bitte einen Preis eingeben (z. B. 89,90).');
+  let have = init ? parseNum($('#p_have').value) : null;
+  if (init && $('#p_have').value.trim() && (have == null || have < 0)) return notify('„Noch vorhanden“ ist keine gültige Zahl.');
+  if (init && have == null) have = g;
+  if (init && have > g + 1e-9) return notify('„Noch vorhanden“ kann nicht mehr sein als „Insgesamt“.');
+  if ($('#p_thc').value.trim() && thc == null) return notify('THC % ist keine gültige Zahl.');
+  if ($('#p_cbd').value.trim() && cbd == null) return notify('CBD % ist keine gültige Zahl.');
+  const existing = getStrains().get(skey(raw));
+  const p = { id: old ? old.id : uid(), pre: init ? r3(g - have) : 0, date, strain: existing ? existing.name : raw, type: $('#p_type').value || 'Blüte', genetics: $('#p_gen').value,
+    grams: r3(g), price: Math.round((price || 0) * 100) / 100, initial: init, thc, cbd, maker: '', batch: '',
+    terpenes: $('#p_terp').value.trim(), pharmacy: '', note: $('#p_note').value.trim(), photos: pPhotos.slice(0, 3) };
+  const backup = data.purchases.slice();
+  if (old) {
+    if (existing && existing.purchases.every(x => x.id === old.id)) p.strain = raw;   // einziger Eintrag der Sorte → Umbenennen erlaubt
+    data.purchases = data.purchases.map(x => x.id === old.id ? p : x);
+    if (skey(old.strain) !== skey(p.strain)) {   // Sessions der alten Sorte mitnehmen, wenn die alte Sorte sonst verschwindet
+      if (!data.purchases.some(x => skey(x.strain) === skey(old.strain))) data.sessions.forEach(s => { if (skey(s.strain) === skey(old.strain)) s.strain = p.strain; });
+    }
+    const bad = [...getStrains().values()].find(o => o.left < -0.0005);
+    if (bad) { data.purchases = backup; return notify(`So geht das nicht: Von <b>${esc(bad.name)}</b> wurde schon mehr verbraucht, als dann im Bestand wäre (${gr(-bad.left)} zu wenig).`); }
+  } else data.purchases.push(p);
+  if (!save()) {
+    data.purchases = backup;
+    return notify('<b>Speichern fehlgeschlagen.</b><br>Der Speicher ist voll – wahrscheinlich wegen der Fotos. Versuch es mit weniger Fotos oder lösche alte Einkäufe mit Fotos.');
+  }
+  resetBuyForm();
+  toast(old ? 'Änderungen gespeichert' : init ? 'Vorrat eingetragen' : 'Einkauf gespeichert');
+  if (old) show('stock'); else renderTab();
+});
+
+/* ---------- BESTAND ---------- */
+function renderStock(){
+  const strains = getStrains(), gAvg = globalAvgAmt();
+  const list = [...strains.values()].sort((a, b) => (b.left > 0) - (a.left > 0) || a.name.localeCompare(b.name, 'de'));
+  const addBtn = '<button class="btn sec" type="button" data-act="addInit">+ Vorhandenen Bestand eintragen</button>';
+  if (!list.length) { $('#t-stock').innerHTML = addBtn + '<div class="card"><div class="mut">Noch kein Bestand. Trag einen Einkauf oder Vorrat ein, den du schon hast.</div></div>'; return; }
+  $('#t-stock').innerHTML = addBtn + list.map(o => {
+    const l = o.last, share = o.bought > 0 ? Math.max(0, Math.min(1, o.left / o.bought)) : 0;
+    const rch = reach(Math.max(0, o.left), o.avgAmt || gAvg);
+    return `<div class="card strain" data-act="strain" data-k="${esc(o.key)}" style="${o.left <= 0 ? 'opacity:.55' : ''}">
+      <div class="item" style="padding:0">${thumbHtml(o.photo)}<div class="body">
+        <div class="t">${esc(o.name)}</div>
+        <div class="d"><span class="pill">${esc(l.type)}</span>${l.genetics ? `<span class="pill">${esc(l.genetics)}</span>` : ''}<br>THC ${pct(l.thc)} · CBD ${pct(l.cbd)}</div></div></div>
+      <div class="bar"><i style="width:${share * 100}%"></i></div>
+      <div class="d mut small">${gr(Math.max(0, o.left))} übrig von ${gr(o.bought)} · ${o.pricedG ? eur(o.ppg) + '/g · Restwert ' + eur(o.value) : 'ohne Preis'} · Reichweite ${rch == null ? '–' : '≈ ' + rch + ' Sessions'}</div>
+    </div>`;
+  }).join('');
+}
+function openStrain(k){
+  const strains = getStrains(), o = strains.get(k);
+  if (!o) return;
+  const l = o.last;
+  const photos = [];
+  [...o.purchases].reverse().forEach(p => p.photos.forEach((src, i) => photos.push({ id: p.id, i, src })));
+  const symTxt = o.sessions.length ? `<span class="pill">👤 alleine (${o.sessions.length - o.withCnt})</span><span class="pill">👥 mit anderen (${o.withCnt})</span>` : '<span class="mut">–</span>';
+  $('#sheet').innerHTML = `<div class="inner">
+    <button class="btn sec inline" type="button" data-act="closeSheet">‹ Zurück</button>
+    <h2 style="margin-top:14px;font-size:22px">${esc(o.name)}</h2>
+    <div><span class="pill">${esc(l.type)}</span>${l.genetics ? `<span class="pill">${esc(l.genetics)}</span>` : ''}${l.maker ? `<span class="pill">${esc(l.maker)}</span>` : ''}</div>
+    ${photos.length ? `<div class="card"><div class="gallery">${photos.map(p => `<img src="${esc(p.src)}" alt="" data-act="lb" data-p="${esc(p.id)}" data-i="${p.i}">`).join('')}</div></div>` : ''}
+    <div class="tiles">
+      <div class="tile"><span>THC / CBD (letzte Charge)</span><b>${pct(l.thc)} / ${pct(l.cbd)}</b></div>
+      <div class="tile"><span>Bestand</span><b>${gr(Math.max(0, o.left))}</b><span>von ${gr(o.bought)}</span></div>
+      <div class="tile"><span>Ø Preis</span><b>${eur(o.ppg)}/g</b></div>
+      <div class="tile"><span>Ø Bewertung</span><b style="color:var(--yel)">${o.avgRating == null ? '–' : nf(o.avgRating, 1) + ' ★'}</b></div>
+      <div class="tile"><span>Ø Menge</span><b>${o.avgAmt == null ? '–' : gr(o.avgAmt)}</b></div>
+      <div class="tile"><span>Pläne erreicht</span><b>${o.planEval ? o.planDone + '/' + o.planEval : '–'}</b></div>
+    </div>
+    <div class="card"><h3 style="margin-top:0">Terpene</h3><div>${o.terpenes ? esc(o.terpenes) : '<span class="mut">–</span>'}</div>
+      <h3>Gesellschaft</h3><div>${symTxt}</div></div>
+    <div class="card"><h2>Einkäufe (${o.purchases.length})</h2>${[...o.purchases].reverse().map(p => purchaseItem(p, false)).join('')}</div>
+    <div class="card"><h2>Sessions (${o.sessions.length})</h2>${o.sessions.length ? sortS(o.sessions).map(s => sessionItem(s, strains, false)).join('') : '<div class="mut">Noch keine Sessions.</div>'}</div>
+  </div>`;
+  $('#sheet').classList.remove('hidden'); $('#sheet').scrollTop = 0;
+  document.body.style.overflow = 'hidden';
+}
+function closeSheet(){ $('#sheet').classList.add('hidden'); $('#sheet').innerHTML = ''; document.body.style.overflow = ''; }
+
+/* ---------- KALENDER ---------- */
+let calY = new Date().getFullYear(), calM = new Date().getMonth(), selDay = null;
+function renderCal(){
+  const st = data.settings;
+  $('#r_we').checked = st.weekendOnly; $('#r_fri').checked = st.fridayWeekend; $('#r_block').value = st.blockDays;
+  if (!$('#e_date').value) $('#e_date').value = today();
+  $('#calTitle').textContent = MONTHS[calM] + ' ' + calY;
+  const first = new Date(calY, calM, 1), off = (first.getDay() + 6) % 7, days = new Date(calY, calM + 1, 0).getDate(), t = today();
+  const sessDays = new Set(data.sessions.map(s => s.dt.slice(0, 10)));
+  let h = ['Mo','Di','Mi','Do','Fr','Sa','So'].map(d => `<div class="wd">${d}</div>`).join('');
+  for (let i = 0; i < off; i++) h += '<div></div>';
+  for (let d = 1; d <= days; d++) {
+    const ds = calY + '-' + pad(calM + 1) + '-' + pad(d), s = dayStatus(ds);
+    h += `<button type="button" class="day ${s.kind}${ds === t ? ' isToday' : ''}${ds === selDay ? ' sel' : ''}" data-act="calDay" data-d="${ds}">
+      ${s.exams.length ? '<span class="em">📝</span>' : ''}${d}${sessDays.has(ds) ? '<span class="dot"></span>' : '<span class="dot" style="background:transparent"></span>'}</button>`;
+  }
+  $('#calGrid').innerHTML = h;
+  renderDayDetail(); renderExamList();
+}
+function renderDayDetail(){
+  if (!selDay) { $('#dayDetail').innerHTML = ''; return; }
+  const s = dayStatus(selDay), strains = getStrains();
+  const label = { free: ['g', '✅ Erlaubter Tag'], work: ['n', '💼 Werktag – kein Konsum geplant'], block: ['r', '⛔ Sperrtag'], exam: ['y', '📝 Klausurtag'] }[s.kind];
+  const extra = s.blocks.map(e => `Klausur „${esc(e.subject)}“ am ${fmtDate(e.date)}`).join('<br>');
+  const sess = sortS(data.sessions.filter(x => x.dt.slice(0, 10) === selDay));
+  $('#dayDetail').innerHTML = `<div class="card"><h2>${fmtDate(selDay)}</h2>
+    <div class="hint ${label[0]}">${label[1]}${extra ? '<br>' + extra : ''}</div>
+    ${s.exams.length ? '<h3>Klausuren</h3>' + s.exams.map(e => `<div class="item"><div class="body"><div class="t">📝 ${esc(e.subject)}</div></div><button class="del" type="button" data-act="delE" data-id="${esc(e.id)}">Löschen</button></div>`).join('') : ''}
+    <h3>Sessions</h3>${sess.length ? sess.map(x => sessionItem(x, strains, false)).join('') : '<div class="mut">Keine Sessions an diesem Tag.</div>'}
+    <button class="btn sec" type="button" data-act="examHere">+ Klausur an diesem Tag</button></div>`;
+}
+function renderExamList(){
+  const t = today(), list = data.exams.filter(e => e.date >= t).sort((a, b) => a.date.localeCompare(b.date));
+  $('#examList').innerHTML = list.length ? list.map(e => {
+    const n = diffD(t, e.date);
+    return `<div class="item"><div class="body"><div class="t">📝 ${esc(e.subject)}</div><div class="d">${fmtDate(e.date)} · <b style="color:${n <= 3 ? 'var(--yel)' : 'var(--acc)'}">${daysWord(n)}</b></div></div>
+      <button class="del" type="button" data-act="delE" data-id="${esc(e.id)}">Löschen</button></div>`;
+  }).join('') : '<div class="mut">Keine kommenden Klausuren.</div>';
+}
+$('#e_save').addEventListener('click', () => {
+  const d = $('#e_date').value, s = $('#e_subj').value.trim();
+  if (!isDate(d)) return notify('Bitte ein Datum angeben.');
+  if (!s) return notify('Bitte ein Fach angeben.');
+  data.exams.push({ id: uid(), date: d, subject: s });
+  if (!save()) { data.exams.pop(); return notify('Speichern fehlgeschlagen – Speicher voll.'); }
+  $('#e_subj').value = ''; toast('Klausur gespeichert'); renderCal();
+});
+function setRule(fn){ fn(data.settings); save(); renderCal(); }
+$('#r_we').addEventListener('change', e => setRule(s => s.weekendOnly = e.target.checked));
+$('#r_fri').addEventListener('change', e => setRule(s => s.fridayWeekend = e.target.checked));
+$('#r_block').addEventListener('change', e => { const v = Math.round(parseNum(e.target.value)); setRule(s => s.blockDays = (v >= 0 && v <= 14) ? v : 1); });
+
+
+/* ---------- Leute / Leaderboard ---------- */
+function normName(n){
+  return String(n || '').toLowerCase().replace(/ß/g, 'ss')
+    .normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z]/g, '');
+}
+function splitNames(str){
+  return String(str || '').split(/\s*(?:,|;|\/|&|\+|\n|\bund\b|\bu\.)\s*/i).map(x => x.trim()).filter(x => normName(x).length >= 2);
+}
+function lev(a, b){
+  const m = a.length, n = b.length; let prev = Array.from({ length: n + 1 }, (_, j) => j);
+  for (let i = 1; i <= m; i++) {
+    const cur = [i];
+    for (let j = 1; j <= n; j++) cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+    prev = cur;
+  }
+  return prev[n];
+}
+function nameSimilar(a, b){
+  if (a === b) return true;
+  const [sh, lo] = a.length <= b.length ? [a, b] : [b, a];
+  if (sh.length >= 3 && lo.startsWith(sh)) return true;                 // Max – Maximilian
+  let p = 0; while (p < sh.length && sh[p] === lo[p]) p++;
+  if (p >= 4 && sh.length <= 6) return true;                            // Konsti – Konstantin
+  if (a[0] !== b[0]) return false;
+  const d = lev(a, b);
+  if (sh.length >= 5 && d <= 1) return true;                            // Konsi – Konsti
+  if (sh.length >= 7 && d <= 2) return true;
+  return false;
+}
+const pairKey = (a, b) => a < b ? a + '|' + b : b + '|' + a;
+function getPeople(){
+  const st = data.settings, variants = new Map();
+  for (const s of data.sessions) {
+    if (s.company !== 'with') continue;
+    for (const nm of splitNames(s.with)) {
+      const k = normName(nm);
+      let v = variants.get(k);
+      if (!v) { v = { key: k, forms: new Map(), sess: [] }; variants.set(k, v); }
+      v.forms.set(nm, (v.forms.get(nm) || 0) + 1); v.sess.push(s);
+    }
+  }
+  const keys = [...variants.keys()], parent = {}, members = new Map();
+  keys.forEach(k => { parent[k] = k; members.set(k, [k]); });
+  const find = k => parent[k] === k ? k : (parent[k] = find(parent[k]));
+  const splits = new Set(st.nameSplits.map(([a, b]) => pairKey(a, b)));
+  const union = (a, b, force) => {
+    const ra = find(a), rb = find(b); if (ra === rb) return;
+    if (!force) for (const x of members.get(ra)) for (const y of members.get(rb)) {
+      if (splits.has(pairKey(x, y))) return;
+      if (x.length >= 7 && y.length >= 7 && !nameSimilar(x, y)) return;   // zwei verschiedene volle Namen (Konstantin ≠ Konstanze)
+    }
+    parent[rb] = ra; members.get(ra).push(...members.get(rb)); members.delete(rb);
+  };
+  st.nameMerges.forEach(([a, b]) => { if (variants.has(a) && variants.has(b)) union(a, b, true); });
+  const pairs = [];
+  for (let i = 0; i < keys.length; i++) for (let j = i + 1; j < keys.length; j++)
+    if (nameSimilar(keys[i], keys[j])) pairs.push([keys[i], keys[j], lev(keys[i], keys[j])]);
+  pairs.sort((x, y) => x[2] - y[2]).forEach(([a, b]) => union(a, b, false));
+  const out = [];
+  for (const [root, mem] of members) {
+    const forms = new Map(), sess = new Map();
+    mem.forEach(k => { const v = variants.get(k); v.forms.forEach((c, f) => forms.set(f, (forms.get(f) || 0) + c)); v.sess.forEach(s => sess.set(s.id, s)); });
+    const cap = f => /^\p{Lu}/u.test(f) ? 1 : 0;
+    let name = [...forms.entries()].sort((x, y) => cap(y[0]) - cap(x[0]) || y[1] - x[1] || y[0].length - x[0].length)[0][0];
+    name = name.charAt(0).toUpperCase() + name.slice(1);
+    const list = [...sess.values()];
+    const vars = mem.map(k => ({ key: k, form: [...variants.get(k).forms.entries()].sort((x, y) => y[1] - x[1])[0][0] }));
+    out.push({ root, name, count: list.length, last: list.map(s => s.dt).sort().pop(), vars });
+  }
+  return out.sort((a, b) => b.count - a.count || b.last.localeCompare(a.last));
+}
+function renderLeader(){
+  const ppl = getPeople(), t = today();
+  if (!ppl.length) { $('#leader').innerHTML = '<div class="mut">Noch keine Sessions mit anderen. Sobald du bei einer Session „Mit anderen“ und Namen einträgst, erscheint hier die Rangliste.</div>'; return; }
+  const max = ppl[0].count, medal = ['🥇','🥈','🥉'];
+  let rank = 0, prev = null;
+  const rows = ppl.map((p, i) => {
+    if (p.count !== prev) { rank = i + 1; prev = p.count; }
+    const n = diffD(p.last.slice(0, 10), t);
+    return `<div class="item"><div class="thumb" style="font-size:${rank <= 3 ? 26 : 16}px;font-weight:700;color:var(--acc)">${rank <= 3 ? medal[rank - 1] : rank}</div>
+      <div class="body"><div class="t">${esc(p.name)} <span style="color:var(--acc)">· ${p.count} Session${p.count === 1 ? '' : 's'}</span></div>
+      <div class="bar"><i style="width:${p.count / max * 100}%"></i></div>
+      <div class="d">Zuletzt ${n === 0 ? 'heute' : n === 1 ? 'gestern' : `vor ${n} Tagen`}
+      ${p.vars.length > 1 ? '<br>Erkannt als: ' + p.vars.map(v => `<span class="pill">${esc(v.form)} <a href="#" data-act="pplSplit" data-k="${esc(v.key)}" style="color:var(--red);text-decoration:none" aria-label="trennen">✕</a></span>`).join('') : ''}</div></div></div>`;
+  }).join('');
+  const opts = ppl.map(p => `<option value="${esc(p.root)}">${esc(p.name)}</option>`).join('');
+  $('#leader').innerHTML = `<div class="hint g" style="margin-top:0">Am meisten mit: <b>${esc(ppl[0].name)}</b> (${max}×)</div>${rows}
+    ${ppl.length > 1 ? `<h3>Namen zusammenführen</h3><div class="mut small">Falls zwei Einträge dieselbe Person sind. Falsch erkannt? Tipp oben beim Namen auf ✕.</div>
+    <div class="row" style="margin-top:8px"><select id="mg_a">${opts}</select><select id="mg_b">${opts}</select></div>
+    <button class="btn sec" type="button" data-act="pplMerge">Zusammenführen</button>` : ''}`;
+  if (ppl.length > 1) $('#mg_b').selectedIndex = 1;
+}
+
+/* ---------- STATISTIK ---------- */
+function bars(items, opt = {}){
+  const W = 330, H = 180, pl = 26, pb = 22, pt = 18, ih = H - pb - pt;
+  const max = Math.max(opt.limit || 0, ...items.map(i => i.v), 1) * 1.12;
+  const bw = (W - pl - 6) / items.length;
+  let s = `<svg class="chart" viewBox="0 0 ${W} ${H}" role="img">`;
+  s += `<line x1="${pl}" x2="${W - 4}" y1="${H - pb}" y2="${H - pb}" stroke="#cfd6d2"/>`;
+  items.forEach((it, i) => {
+    const h = ih * it.v / max, x = pl + i * bw + bw * 0.17, w = bw * 0.66, y = H - pb - h;
+    s += `<rect x="${x}" y="${y}" width="${w}" height="${Math.max(h, 0)}" rx="4" fill="${it.c}"/>`;
+    s += `<text class="cv" x="${x + w / 2}" y="${y - 5}" text-anchor="middle">${esc(it.t)}</text>`;
+    s += `<text x="${x + w / 2}" y="${H - 7}" text-anchor="middle">${esc(it.l)}</text>`;
+  });
+  if (opt.limit) {
+    const y = H - pb - ih * opt.limit / max;
+    s += `<line x1="${pl}" x2="${W - 4}" y1="${y}" y2="${y}" stroke="#d4a017" stroke-width="1.5" stroke-dasharray="5 4"/>`;
+    s += `<text x="${pl - 5}" y="${y + 4}" text-anchor="end" style="fill:#b7791f">${opt.limit}</text>`;
+  }
+  return s + '</svg>';
+}
+function lastMonths(n){
+  const out = [], d = new Date(); d.setDate(1);
+  for (let i = n - 1; i >= 0; i--) { const x = new Date(d.getFullYear(), d.getMonth() - i, 1); out.push(x.getFullYear() + '-' + pad(x.getMonth() + 1)); }
+  return out;
+}
+function renderStats(){
+  const strains = getStrains(), L = data.settings.limit, S = data.sessions;
+  const spent = data.purchases.filter(p => !p.initial).reduce((a, p) => a + p.price, 0);
+  const used = S.reduce((a, s) => a + s.grams, 0);
+  const costAll = S.reduce((a, s) => a + sessCost(s, strains), 0);
+  const freeCnt = S.filter(s => dayStatus(s.dt.slice(0, 10)).free).length;
+  let mIn = 0, mAll = 0;
+  if (S.length) {
+    const firstM = S.map(s => s.dt.slice(0, 7)).sort()[0], curM = today().slice(0, 7);
+    let [y, m] = firstM.split('-').map(Number);
+    while (true) { const mk = y + '-' + pad(m); if (mk > curM) break; mAll++; if (sessOfMonth(mk).length <= L) mIn++; m++; if (m > 12) { m = 1; y++; } }
+  }
+  const pEv = S.filter(s => s.plan && s.planStatus);
+  $('#statTiles').innerHTML = `
+    <div class="tile"><span>Insgesamt ausgegeben</span><b>${eur(spent)}</b></div>
+    <div class="tile"><span>Insgesamt verbraucht</span><b>${gr(used)}</b></div>
+    <div class="tile"><span>Ø Kosten / Session</span><b>${S.length ? eur(costAll / S.length) : '–'}</b></div>
+    <div class="tile"><span>Ø Menge / Session</span><b>${S.length ? gr(used / S.length) : '–'}</b></div>
+    <div class="tile"><span>Sessions an freien Tagen</span><b>${freeCnt}/${S.length}</b></div>
+    <div class="tile"><span>Monate im Limit</span><b>${mIn}/${mAll}</b></div>
+    <div class="tile"><span>Pläne erreicht</span><b>${pEv.filter(s => s.planStatus === 'ja').length}/${pEv.length}</b></div>
+    <div class="tile"><span>Mit anderen</span><b>${S.filter(s => s.company === 'with').length}/${S.length}</b></div>`;
+  const months = lastMonths(6);
+  $('#chartSess').innerHTML = bars(months.map(mk => { const c = sessOfMonth(mk).length; return { l: MON_S[+mk.slice(5) - 1], v: c, t: String(c), c: c > L ? '#eb5757' : c === L ? '#f2c94c' : '#4cbb7f' }; }), { limit: L });
+  $('#chartSpend').innerHTML = bars(months.map(mk => { const v = data.purchases.filter(p => !p.initial && p.date.slice(0, 7) === mk).reduce((a, p) => a + p.price, 0); return { l: MON_S[+mk.slice(5) - 1], v, t: v ? Math.round(v) + ' €' : '0', c: '#4cbb7f' }; }));
+  const rank = [...strains.values()].filter(o => o.avgRating != null).sort((a, b) => b.avgRating - a.avgRating);
+  $('#ranking').innerHTML = rank.length ? rank.map((o, i) => `<div class="item"><div class="thumb" style="font-size:18px;font-weight:700;color:var(--acc)">${i + 1}</div>
+    <div class="body"><div class="t">${esc(o.name)} <span style="color:var(--yel)">${nf(o.avgRating, 1)} ★</span></div>
+    <div class="d">${o.sessions.length} Session${o.sessions.length === 1 ? '' : 's'} · Ø ${gr(o.avgAmt)} · Pläne erreicht ${o.planEval ? o.planDone + '/' + o.planEval : '–'}</div></div></div>`).join('')
+    : '<div class="mut">Noch keine bewerteten Sessions.</div>';
+  const all = sortS(S);
+  $('#allSess').innerHTML = all.length ? all.map(s => sessionItem(s, strains, true)).join('') : '<div class="mut">Noch keine Sessions.</div>';
+  renderLeader();
+  $('#set_limit').value = L;
+  const size = (localStorage.getItem(KEY) || '').length;
+  const nPh = data.purchases.reduce((a, p) => a + p.photos.length, 0);
+  $('#storageInfo').innerHTML = `Belegt: <b>${nf(size / 1048576, 2)} MB</b> von ca. 5 MB · ${nPh} Foto${nPh === 1 ? '' : 's'}
+    <div class="bar"><i style="width:${Math.min(100, size / 5242880 * 100)}%;background:${size > 4e6 ? 'var(--red)' : 'var(--acc)'}"></i></div>`;
+}
+$('#set_limit').addEventListener('change', e => {
+  const v = Math.round(parseNum(e.target.value));
+  if (!(v >= 1)) { e.target.value = data.settings.limit; return notify('Das Limit muss mindestens 1 sein.'); }
+  data.settings.limit = v; save(); toast('Limit gespeichert'); renderStats();
+});
+$('#b_export').addEventListener('click', () => {
+  exportFile(`cannabis-tagebuch-backup-${today()}.json`, JSON.stringify(Object.assign({ app: 'cannabis-tagebuch', exported: new Date().toISOString() }, data)), 'application/json', 'Backup');
+});
+$('#b_importBtn').addEventListener('click', () => $('#b_import').click());
+$('#b_import').addEventListener('change', async e => {
+  const f = e.target.files[0]; e.target.value = '';
+  if (!f) return;
+  importText(await f.text());
+});
+$('#b_paste').addEventListener('click', () => {
+  $('#mText').innerHTML = '<b>Backup einfügen</b><br><span class="mut">Den kopierten Backup-Text hier einfügen.</span><textarea id="pasteText" rows="8" style="margin-top:10px;font-size:12px"></textarea>';
+  const b = $('#mBtns'); b.innerHTML = '';
+  const cl = document.createElement('button'); cl.type = 'button'; cl.className = 'btn sec'; cl.textContent = 'Abbrechen';
+  cl.onclick = () => $('#modal').classList.add('hidden');
+  const ok = document.createElement('button'); ok.type = 'button'; ok.className = 'btn'; ok.textContent = 'Weiter';
+  ok.onclick = () => { const t = $('#pasteText').value; $('#modal').classList.add('hidden'); importText(t); };
+  b.append(cl, ok); $('#modal').classList.remove('hidden');
+});
+async function importText(txt){
+  let parsed;
+  try { parsed = JSON.parse(String(txt || '').trim()); } catch (err) { return notify('Das ist kein gültiges JSON-Backup.'); }
+  if (!parsed || typeof parsed !== 'object' || !('purchases' in parsed || 'sessions' in parsed)) return notify('Diese Datei sieht nicht wie ein Backup dieser App aus.');
+  const nd = normalize(parsed);
+  if (!(await ask(`Backup importieren?<br><br>${nd.purchases.length} Einkäufe, ${nd.sessions.length} Sessions, ${nd.exams.length} Klausuren.<br><b>Alle aktuellen Daten werden ersetzt.</b>`, 'Importieren', 'Abbrechen', true))) return;
+  const old = data; data = nd;
+  if (!save()) { data = old; save(); return notify('Import fehlgeschlagen – nicht genug Speicherplatz.'); }
+  toast('Backup importiert'); renderTab();
+}
+$('#b_csv').addEventListener('click', () => {
+  const strains = getStrains();
+  const c = v => { const s = v == null ? '' : String(v); return /[;"\n\r]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; };
+  const n = v => (v == null || !isFinite(v)) ? '' : String(Math.round(v * 1000) / 1000).replace('.', ',');
+  const rows = [];
+  rows.push(['SESSIONS']);
+  rows.push(['Datum','Uhrzeit','Sorte','Menge (g)','Methode','Bewertung','Alleine/Mit','Mit wem','Plan','Plan erreicht','Stattdessen','Kosten (€)','Notiz']);
+  sortS(data.sessions).reverse().forEach(s => rows.push([s.dt.slice(0, 10), s.dt.slice(11, 16), s.strain, n(s.grams), s.method, s.rating || '', s.company === 'with' ? 'mit anderen' : 'alleine', s.with, s.plan, s.planStatus, s.planNote, n(Math.round(sessCost(s, strains) * 100) / 100), s.note]));
+  rows.push([]);
+  rows.push(['EINKÄUFE']);
+  rows.push(['Datum','Typ','Sorte','Art','Genetik','Menge (g)','Preis (€)','€/g','THC %','CBD %','Hersteller','Charge','Terpene','Apotheke','Fotos','Notiz']);
+  sortP(data.purchases).forEach(p => rows.push([p.date, p.initial ? 'Vorrat' : 'Kauf', p.strain, p.type, p.genetics, n(p.grams), n(p.price), n(p.grams > 0 ? Math.round(p.price / p.grams * 100) / 100 : null), n(p.thc), n(p.cbd), p.maker, p.batch, p.terpenes, p.pharmacy, p.photos.length, p.note]));
+  rows.push([]);
+  rows.push(['KLAUSUREN']);
+  rows.push(['Datum','Fach']);
+  [...data.exams].sort((a, b) => a.date.localeCompare(b.date)).forEach(e => rows.push([e.date, e.subject]));
+  const csv = '﻿' + rows.map(r => r.map(c).join(';')).join('\r\n');
+  exportFile(`cannabis-tagebuch-${today()}.csv`, csv, 'text/csv;charset=utf-8', 'CSV');
+});
+$('#b_wipe').addEventListener('click', async () => {
+  if (!(await ask('<b>Alle Daten löschen?</b><br>Einkäufe, Sessions, Fotos, Klausuren und Einstellungen werden entfernt.', 'Weiter', 'Abbrechen', true))) return;
+  if (!(await ask('<b>Wirklich sicher?</b><br>Das kann nicht rückgängig gemacht werden. Am besten vorher ein JSON-Backup exportieren.', 'Endgültig löschen', 'Abbrechen', true))) return;
+  data = normalize({}); save(); selDay = null; pPhotos = [];
+  toast('Alle Daten gelöscht'); renderTab();
+});
+
+/* ---------- Klick-Aktionen ---------- */
+document.addEventListener('click', async e => {
+  const el = e.target.closest('[data-act]');
+  if (!el) return;
+  const a = el.dataset.act, id = el.dataset.id;
+  if (a === 'star') { const v = +el.dataset.v; sRating = sRating === v ? 0 : v; renderStars(); }
+  else if (a === 'rmPhoto') { pPhotos.splice(+el.dataset.i, 1); renderPhotoPrev(); }
+  else if (a === 'strain') openStrain(el.dataset.k);
+  else if (a === 'comp') setComp(el.dataset.v);
+  else if (a === 'pplSplit') {
+    e.preventDefault();
+    const k = el.dataset.k, p = getPeople().find(x => x.vars.some(v => v.key === k)); if (!p) return;
+    const st = data.settings;
+    st.nameMerges = st.nameMerges.filter(([x, y]) => x !== k && y !== k);
+    p.vars.forEach(v => { if (v.key !== k) st.nameSplits.push([k, v.key]); });
+    save(); toast('Namen getrennt'); renderStats();
+  }
+  else if (a === 'pplMerge') {
+    const ra = $('#mg_a').value, rb = $('#mg_b').value;
+    if (!ra || ra === rb) return notify('Bitte zwei verschiedene Namen wählen.');
+    const ppl = getPeople(), A = ppl.find(p => p.root === ra), B = ppl.find(p => p.root === rb);
+    if (!A || !B) return;
+    const st = data.settings, ka = A.vars.map(v => v.key), kb = B.vars.map(v => v.key);
+    st.nameSplits = st.nameSplits.filter(([x, y]) => !((ka.includes(x) && kb.includes(y)) || (ka.includes(y) && kb.includes(x))));
+    st.nameMerges.push([ra, rb]);
+    save(); toast(`${A.name} + ${B.name} zusammengeführt`); renderStats();
+  }
+  else if (a === 'goSession') show('session');
+  else if (a === 'evSt') { evSel[id] = el.dataset.v; el.parentElement.querySelectorAll('button').forEach(b => b.classList.toggle('on', b === el)); }
+  else if (a === 'evSave') {
+    const s = data.sessions.find(x => x.id === id); if (!s) return;
+    if (!evSel[id]) return notify('Bitte wähle: Ja, Teilweise oder Nein.');
+    const old = [s.planStatus, s.planNote];
+    s.planStatus = evSel[id]; s.planNote = (document.getElementById('evn-' + id).value || '').trim();
+    if (!save()) { [s.planStatus, s.planNote] = old; return notify('Speichern fehlgeschlagen – Speicher voll.'); }
+    delete evSel[id]; toast('Auswertung gespeichert'); renderTab();
+  }
+  else if (a === 'addInit') { resetBuyForm(); $('#p_init').checked = true; updInitMode(); show('buy'); }
+  else if (a === 'editP') startEdit(id);
+  else if (a === 'closeSheet') closeSheet();
+  else if (a === 'lb') {
+    const p = data.purchases.find(x => x.id === el.dataset.p);
+    if (p && p.photos[+el.dataset.i]) { $('#lb img').src = p.photos[+el.dataset.i]; $('#lb').classList.remove('hidden'); }
+  }
+  else if (a === 'calPrev' || a === 'calNext') { calM += a === 'calPrev' ? -1 : 1; if (calM < 0) { calM = 11; calY--; } if (calM > 11) { calM = 0; calY++; } renderCal(); }
+  else if (a === 'calDay') { selDay = el.dataset.d === selDay ? null : el.dataset.d; renderCal(); }
+  else if (a === 'examHere') { $('#e_date').value = selDay; $('#examCard').scrollIntoView({ behavior: 'smooth', block: 'start' }); setTimeout(() => $('#e_subj').focus(), 350); }
+  else if (a === 'delS') {
+    const s = data.sessions.find(x => x.id === id); if (!s) return;
+    if (!(await ask(`Session vom ${fmtDT(s.dt)} (${esc(s.strain)}, ${gr(s.grams)}) löschen?<br>Die Menge geht zurück in den Bestand.`, 'Löschen', 'Abbrechen', true))) return;
+    data.sessions = data.sessions.filter(x => x.id !== id); save(); toast('Session gelöscht'); renderTab();
+  }
+  else if (a === 'delP') {
+    const p = data.purchases.find(x => x.id === id); if (!p) return;
+    if (!(await ask(`Einkauf „${esc(p.strain)}“ vom ${fmtDate(p.date)} (${gr(p.grams)}) löschen?${p.photos.length ? '<br>Die Fotos werden ebenfalls gelöscht.' : ''}`, 'Löschen', 'Abbrechen', true))) return;
+    data.purchases = data.purchases.filter(x => x.id !== id); save(); toast('Einkauf gelöscht'); renderTab();
+  }
+  else if (a === 'delE') {
+    const x = data.exams.find(y => y.id === id); if (!x) return;
+    if (!(await ask(`Klausur „${esc(x.subject)}“ am ${fmtDate(x.date)} löschen?`, 'Löschen', 'Abbrechen', true))) return;
+    data.exams = data.exams.filter(y => y.id !== id); save(); toast('Klausur gelöscht'); renderTab();
+  }
+});
+$('#lb').addEventListener('click', () => { $('#lb').classList.add('hidden'); $('#lb img').removeAttribute('src'); });
+$('#modal').addEventListener('click', e => { if (e.target.id === 'modal') { /* Klick daneben = nichts tun */ } });
+
+/* ---------- Start ---------- */
+$('#s_dt').value = nowDT();
+$('#p_date').value = today();
+$('#e_date').value = today();
+renderTab();
+if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) navigator.serviceWorker.register('sw.js').catch(() => {});
+document.addEventListener('visibilitychange', () => { if (!document.hidden && curTab === 'home') renderTab(); });
+</script>
+</body>
+</html>
