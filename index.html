@@ -148,6 +148,7 @@ nav button.on .ic{filter:none;opacity:1}
     <div class="seg" id="s_comp"><button type="button" data-act="comp" data-v="alone" class="on">Alleine</button><button type="button" data-act="comp" data-v="with">Mit anderen</button></div>
     <div id="s_withWrap" class="hidden"><label for="s_with">Mit wem?</label>
     <input id="s_with" list="peopleList" placeholder="z. B. Max, Lea" autocomplete="off"></div>
+    <div id="s_othersWrap" class="hidden"><label>Wie viel haben die anderen genommen? <span class="mut small">(wird auch vom Bestand abgezogen)</span></label><div id="s_others"></div></div>
     <label for="s_plan">Plan – das will ich erledigen</label>
     <textarea id="s_plan" rows="2" placeholder="z. B. Zimmer aufräumen, Film schauen"></textarea>
     <label for="s_note">Notizen</label>
@@ -369,7 +370,9 @@ function normalize(d){
       rating: Math.min(5, Math.max(0, rating)), symptom: str(s.symptom),
       before: clamp(s.before), after: clamp(s.after), note: str(s.note),
       company: s.company === 'with' ? 'with' : 'alone', with: str(s.with), plan: str(s.plan),
-      planStatus: ['ja','teilweise','nein'].includes(s.planStatus) ? s.planStatus : '', planNote: str(s.planNote)
+      planStatus: ['ja','teilweise','nein'].includes(s.planStatus) ? s.planStatus : '', planNote: str(s.planNote),
+      others: arr(s.others).filter(x => x && typeof x === 'object' && num(x.amt) > 0).map(x => ({ name: str(x.name).trim(), amt: num(x.amt) })),
+      othersAmt: Math.max(0, num(s.othersAmt) || 0)
     });
   });
   arr(d.exams).forEach(e => {
@@ -431,13 +434,14 @@ function getStrains(){
   for (const o of m.values()) {
     o.unit = o.unit || 'g';
     o.mgPerU = o.mgG > 0 ? o.mgT / o.mgG : null; o.mgCPerU = o.mgCG > 0 ? o.mgC / o.mgCG : null;
-    o.sessUsed = o.sessions.reduce((a, s) => a + s.grams, 0);
+    o.ownUsed = o.sessions.reduce((a, s) => a + s.grams, 0);
+    o.sessUsed = o.ownUsed + o.sessions.reduce((a, s) => a + (s.othersAmt || 0), 0);
     o.pre = o.purchases.reduce((a, p) => a + (p.pre || 0), 0);
     o.used = o.sessUsed + o.pre + (o.edUse || 0);
     o.left = r3(o.bought - o.used);
     o.ppg = o.pricedG > 0 ? o.cost / o.pricedG : 0;
     o.value = Math.max(0, o.left) * o.ppg;
-    o.avgAmt = o.sessions.length ? o.sessUsed / o.sessions.length : null;
+    o.avgAmt = o.sessions.length ? o.ownUsed / o.sessions.length : null;
     const rated = o.sessions.filter(s => s.rating > 0);
     o.avgRating = rated.length ? rated.reduce((a, s) => a + s.rating, 0) / rated.length : null;
     const ev = o.sessions.filter(s => s.plan && s.planStatus);
@@ -547,7 +551,7 @@ function fillDatalists(){
 function sessionItem(s, strains, withDel){
   const o = strains.get(skey(s.strain));
   const name = o ? o.name : s.strain;
-  const comp = s.company === 'with' ? '👥 mit ' + (esc(s.with) || 'anderen') : '👤 alleine';
+  const comp = (s.company === 'with' ? '👥 mit ' + (esc(s.with) || 'anderen') : '👤 alleine') + (s.others && s.others.length ? '<br>🍪 Andere: ' + s.others.map(x => `${esc(x.name)} ${amt(x.amt, o && o.unit)}${o && o.mgPerU != null ? ` (≈ ${nf(x.amt * o.mgPerU, 0)} mg)` : ''}`).join(', ') : '');
   const planTxt = s.plan ? `<br>📋 ${esc(s.plan)}<br>` + (s.planStatus ? `${PLAN_LBL[s.planStatus]}${s.planNote ? ' – <i>' + esc(s.planNote) + '</i>' : ''}` : '<span class="pill">Auswertung offen</span>') : '';
   return `<div class="item">${o && o.isEdible && !o.photo ? '<div class="thumb">🍪</div>' : thumbHtml(o && o.photo)}
     <div class="body"><div class="t">${esc(name)} · ${amt(s.grams, o && o.unit)}${o && o.isEdible && o.mgPerU != null ? ` <span class="mut small">(≈ ${nf(s.grams * o.mgPerU, 0)} mg THC)</span>` : ''}</div>
@@ -656,13 +660,15 @@ function renderSession(){
     ? '<option value="">– Sorte wählen –</option>' + avail.map(o => `<option value="${esc(o.key)}">${o.isEdible ? '🍪 ' : ''}${esc(o.name)} – ${amt(o.left, o.unit)} übrig</option>`).join('')
     : '<option value="">Kein Bestand – erst Einkauf erfassen</option>';
   if (avail.some(o => o.key === prev)) $('#s_strain').value = prev;
-  renderStars(); updSessHint(); updSessCost(); renderOpenPlans();
+  renderStars(); updSessHint(); updOthers(); renderOpenPlans();
 }
 function updSessCost(){
   const o = getStrains().get($('#s_strain').value), g = parseNum($('#s_g').value);
-  $('#s_gLbl').textContent = o && o.isEdible ? `Menge (${o.unit === 'Stück' ? 'Stück' : o.unit})` : 'Menge (g)';
+  const oth = readOthers();
+  $('#s_gLbl').textContent = o && o.isEdible ? `${sComp === 'with' ? 'Deine ' : ''}Menge (${o.unit === 'Stück' ? 'Stück' : o.unit})` : 'Menge (g)';
   const mg = o && o.isEdible && o.mgPerU != null && g > 0 ? `≈ ${nf(g * o.mgPerU, 1)} mg THC · ` : '';
   $('#s_cost').textContent = (o && g > 0) ? `${mg}Kosten: ${eur(g * o.ppg)}${o.ppg ? ` (Ø ${eur(o.ppg)}/${perU(o.unit)})` : ''}` : (o && o.isEdible && o.mgPerU != null ? `≈ ${nf(o.mgPerU, 2)} mg THC pro ${perU(o.unit)}` : '');
+  if (o && oth.total > 0) $('#s_cost').textContent += ` · Andere: ${amt(oth.total, o.unit)}${o.mgPerU != null ? ` (≈ ${nf(oth.total * o.mgPerU, 0)} mg THC)` : ''} · Abzug gesamt: ${amt((g > 0 ? g : 0) + oth.total, o.unit)}`;
 }
 function sessWarnings(ds){
   const st = dayStatus(ds), L = data.settings.limit, c = sessOfMonth(ds.slice(0, 7)).length, w = [];
@@ -681,11 +687,30 @@ function updSessHint(){
   else $('#s_hint').innerHTML = `<div class="hint g">✅ Freier Tag (${fmtDate(ds)})<br>${cnt}</div>`;
 }
 $('#s_dt').addEventListener('input', updSessHint);
-$('#s_strain').addEventListener('change', () => { const o = getStrains().get($('#s_strain').value); if (o && o.isEdible) $('#s_method').value = 'Edible'; updSessCost(); });
+$('#s_strain').addEventListener('change', () => { const o = getStrains().get($('#s_strain').value); if (o && o.isEdible) $('#s_method').value = 'Edible'; updOthers(); });
 $('#s_g').addEventListener('input', updSessCost);
 let sComp = 'alone';
 const PLAN_LBL = { ja: '✅ erreicht', teilweise: '🟡 teilweise erreicht', nein: '❌ nicht erreicht' };
-function setComp(v){ sComp = v; document.querySelectorAll('#s_comp button').forEach(b => b.classList.toggle('on', b.dataset.v === v)); $('#s_withWrap').classList.toggle('hidden', v !== 'with'); }
+function setComp(v){ sComp = v; document.querySelectorAll('#s_comp button').forEach(b => b.classList.toggle('on', b.dataset.v === v)); $('#s_withWrap').classList.toggle('hidden', v !== 'with'); updOthers(); }
+const othersVals = {};
+function othersNames(){ const n = splitNames($('#s_with').value); return n.length ? n : ['Andere zusammen']; }
+function updOthers(){
+  const o = getStrains().get($('#s_strain').value), on = !!(o && o.isEdible && sComp === 'with');
+  $('#s_othersWrap').classList.toggle('hidden', !on);
+  document.querySelectorAll('#s_others input').forEach(i => othersVals[i.dataset.name] = i.value);
+  if (!on) { $('#s_others').innerHTML = ''; updSessCost(); return; }
+  const u = o.unit === 'Stück' ? 'Stück' : o.unit;
+  $('#s_others').innerHTML = othersNames().map(n => `<div class="row" style="align-items:center;margin-top:6px"><div>${esc(n)}</div><input inputmode="decimal" autocomplete="off" placeholder="Menge in ${u}" data-name="${esc(n)}" value="${esc(othersVals[n] || '')}"></div>`).join('');
+  updSessCost();
+}
+function readOthers(){
+  if ($('#s_othersWrap').classList.contains('hidden')) return { list: [], total: 0 };
+  const list = []; let bad = false;
+  document.querySelectorAll('#s_others input').forEach(i => { if (!i.value.trim()) return; const v = parseNum(i.value); if (v == null || v < 0) bad = true; else if (v > 0) list.push({ name: i.dataset.name, amt: r3(v) }); });
+  return { list, total: r3(list.reduce((a, x) => a + x.amt, 0)), bad };
+}
+$('#s_with').addEventListener('input', updOthers);
+$('#s_others').addEventListener('input', updSessCost);
 const evSel = {};
 function renderOpenPlans(){
   const strains = getStrains();
@@ -708,15 +733,17 @@ $('#s_save').addEventListener('click', async () => {
   if (!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}/.test(dt)) return notify('Bitte Datum und Uhrzeit angeben.');
   if (!o) return notify('Bitte eine Sorte mit Bestand wählen.');
   if (!(g > 0)) return notify('Bitte eine gültige Menge in Gramm eingeben (z. B. 0,2).');
-  if (g > o.left + 1e-9) return notify(`Die Menge ist größer als der Bestand.<br>Von <b>${esc(o.name)}</b> sind nur noch ${amt(o.left, o.unit)} übrig.`);
+  const oth = readOthers();
+  if (oth.bad) return notify('Bei den anderen steht eine ungültige Menge.');
+  if (g + oth.total > o.left + 1e-9) return notify(`Die Menge ist größer als der Bestand.<br>Von <b>${esc(o.name)}</b> sind nur noch ${amt(o.left, o.unit)} übrig${oth.total ? ` (du ${amt(g, o.unit)} + andere ${amt(oth.total, o.unit)})` : ''}.`);
   const { w } = sessWarnings(dt.slice(0, 10));
   if (w.length && !(await ask(`<b>Bitte beachten:</b><br><br>${w.join('<br>')}<br><br>Trotzdem speichern?`, 'Trotzdem speichern'))) return;
   const s = { id: uid(), dt: dt.slice(0, 16), strain: o.name, grams: r3(g), method: $('#s_method').value, rating: sRating,
     company: sComp, with: sComp === 'with' ? $('#s_with').value.trim() : '', plan: $('#s_plan').value.trim(), planStatus: '', planNote: '',
-    note: $('#s_note').value.trim() };
+    note: $('#s_note').value.trim(), others: oth.list, othersAmt: oth.total };
   data.sessions.push(s);
   if (!save()) { data.sessions.pop(); return notify('Speichern fehlgeschlagen – der Speicher ist voll. Lösche alte Fotos oder mach ein Backup.'); }
-  $('#s_g').value = ''; $('#s_note').value = ''; $('#s_plan').value = ''; $('#s_with').value = ''; sRating = 0; setComp('alone');
+  $('#s_g').value = ''; $('#s_note').value = ''; $('#s_plan').value = ''; $('#s_with').value = ''; sRating = 0; Object.keys(othersVals).forEach(k => delete othersVals[k]); $('#s_others').innerHTML = ''; setComp('alone');
   $('#s_dt').value = nowDT();
   toast('Session gespeichert');
   renderSession();
