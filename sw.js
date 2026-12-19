@@ -1,5 +1,5 @@
 // Offline-Speicher für das Cannabis-Tagebuch
-const CACHE = 'tagebuch-v1';
+const CACHE = 'tagebuch-v2';
 const FILES = ['./', './index.html', './icon.png'];
 
 self.addEventListener('install', e => {

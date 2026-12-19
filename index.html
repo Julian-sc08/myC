@@ -137,7 +137,7 @@ nav button.on .ic{filter:none;opacity:1}
     <label for="s_strain">Sorte</label>
     <select id="s_strain"></select>
     <div class="row">
-      <div><label for="s_g">Menge (g)</label><input id="s_g" inputmode="decimal" placeholder="z. B. 0,2" autocomplete="off"></div>
+      <div><label for="s_g" id="s_gLbl">Menge (g)</label><input id="s_g" inputmode="decimal" placeholder="z. B. 0,2" autocomplete="off"></div>
       <div><label for="s_method">Methode</label>
         <select id="s_method"><option>Vaporizer</option><option>Joint</option><option>Pfeife/Bong</option><option>Edible</option><option>Öl/Tropfen</option><option>Sonstiges</option></select></div>
     </div>
@@ -349,7 +349,10 @@ function normalize(d){
       thc: num(p.thc), cbd: num(p.cbd), maker: str(p.maker), batch: str(p.batch),
       terpenes: str(p.terpenes), pharmacy: str(p.pharmacy), note: str(p.note),
       photos: arr(p.photos).filter(x => typeof x === 'string' && x.startsWith('data:image/')).slice(0, 3),
-      initial: p.initial === true, pre: Math.min(Math.max(0, num(p.pre) || 0), Math.max(0, num(p.grams) || 0))
+      initial: p.initial === true, pre: Math.min(Math.max(0, num(p.pre) || 0), Math.max(0, num(p.grams) || 0)),
+      kind: p.kind === 'edible' ? 'edible' : 'flower', edType: str(p.edType), origin: p.origin === 'bought' ? 'bought' : 'self',
+      unit: ['g','ml','Stück'].includes(p.unit) ? p.unit : 'g', portions: num(p.portions) > 0 ? Math.round(num(p.portions)) : null,
+      flowerG: Math.max(0, num(p.flowerG) || 0), fromKey: str(p.fromKey), eff: num(p.eff), mgUnit: num(p.mgUnit), mgUnitCbd: num(p.mgUnitCbd), autoPrice: p.autoPrice === true
     });
   });
   arr(d.sessions).forEach(s => {
@@ -404,6 +407,15 @@ const skey = n => String(n || '').trim().toLowerCase();
 const sortP = arr => [...arr].sort((a, b) => a.date.localeCompare(b.date));
 const sortS = arr => [...arr].sort((a, b) => b.dt.localeCompare(a.dt));
 
+const amt = (x, u) => u === 'Stück' ? nf(x, 1) + ' Stk.' : nf(x, 2) + ' ' + (u || 'g');
+const perU = u => u === 'Stück' ? 'Stk.' : (u || 'g');
+function edMg(p){
+  if (p.kind !== 'edible') return { t: null, c: null };
+  if (p.origin === 'self') { const f = (p.eff != null ? p.eff : 80) / 100;
+    return { t: p.flowerG > 0 && p.thc != null ? p.flowerG * p.thc * 10 * f : null, c: p.flowerG > 0 && p.cbd != null ? p.flowerG * p.cbd * 10 * f : null }; }
+  return { t: p.mgUnit != null ? p.mgUnit * p.grams : null, c: p.mgUnitCbd != null ? p.mgUnitCbd * p.grams : null };
+}
+const isSpend = p => !p.initial && !(p.kind === 'edible' && p.fromKey);
 function getStrains(){
   const m = new Map();
   for (const p of sortP(data.purchases)) {
@@ -411,13 +423,17 @@ function getStrains(){
     let o = m.get(k);
     if (!o) { o = { key: k, name: p.strain.trim(), purchases: [], sessions: [], bought: 0, cost: 0 }; m.set(k, o); }
     o.purchases.push(p); o.bought += p.grams; o.last = p;
+    if (p.kind === 'edible') { o.isEdible = true; o.unit = p.unit; const mg = edMg(p); if (mg.t != null) { o.mgT = (o.mgT || 0) + mg.t; o.mgG = (o.mgG || 0) + p.grams; } if (mg.c != null) { o.mgC = (o.mgC || 0) + mg.c; o.mgCG = (o.mgCG || 0) + p.grams; } }
     if (!(p.initial && !(p.price > 0))) { o.cost += p.price; o.pricedG = (o.pricedG || 0) + p.grams; }
   }
   for (const s of data.sessions) { const o = m.get(skey(s.strain)); if (o) o.sessions.push(s); }
+  for (const p of data.purchases) if (p.kind === 'edible' && p.fromKey && p.flowerG > 0) { const o = m.get(p.fromKey); if (o) { o.edUse = (o.edUse || 0) + p.flowerG; (o.edibles = o.edibles || []).push(p); } }
   for (const o of m.values()) {
+    o.unit = o.unit || 'g';
+    o.mgPerU = o.mgG > 0 ? o.mgT / o.mgG : null; o.mgCPerU = o.mgCG > 0 ? o.mgC / o.mgCG : null;
     o.sessUsed = o.sessions.reduce((a, s) => a + s.grams, 0);
     o.pre = o.purchases.reduce((a, p) => a + (p.pre || 0), 0);
-    o.used = o.sessUsed + o.pre;
+    o.used = o.sessUsed + o.pre + (o.edUse || 0);
     o.left = r3(o.bought - o.used);
     o.ppg = o.pricedG > 0 ? o.cost / o.pricedG : 0;
     o.value = Math.max(0, o.left) * o.ppg;
@@ -434,7 +450,8 @@ function getStrains(){
   }
   return m;
 }
-function globalAvgAmt(){ const n = data.sessions.length; return n ? data.sessions.reduce((a, s) => a + s.grams, 0) / n : null; }
+function flowerSess(strains){ strains = strains || getStrains(); return data.sessions.filter(s => { const o = strains.get(skey(s.strain)); return !(o && o.isEdible); }); }
+function globalAvgAmt(strains){ const S = flowerSess(strains), n = S.length; return n ? S.reduce((a, s) => a + s.grams, 0) / n : null; }
 function sessCost(s, strains){ const o = strains.get(skey(s.strain)); return o ? s.grams * o.ppg : 0; }
 function reach(left, avg){ return (avg && avg > 0) ? Math.floor(left / avg + 1e-9) : null; }
 
@@ -532,13 +549,27 @@ function sessionItem(s, strains, withDel){
   const name = o ? o.name : s.strain;
   const comp = s.company === 'with' ? '👥 mit ' + (esc(s.with) || 'anderen') : '👤 alleine';
   const planTxt = s.plan ? `<br>📋 ${esc(s.plan)}<br>` + (s.planStatus ? `${PLAN_LBL[s.planStatus]}${s.planNote ? ' – <i>' + esc(s.planNote) + '</i>' : ''}` : '<span class="pill">Auswertung offen</span>') : '';
-  return `<div class="item">${thumbHtml(o && o.photo)}
-    <div class="body"><div class="t">${esc(name)} · ${gr(s.grams)}</div>
+  return `<div class="item">${o && o.isEdible && !o.photo ? '<div class="thumb">🍪</div>' : thumbHtml(o && o.photo)}
+    <div class="body"><div class="t">${esc(name)} · ${amt(s.grams, o && o.unit)}${o && o.isEdible && o.mgPerU != null ? ` <span class="mut small">(≈ ${nf(s.grams * o.mgPerU, 0)} mg THC)</span>` : ''}</div>
     <div class="d">${fmtDT(s.dt)}<br>${esc(s.method)} · <span style="color:var(--yel)">${stars(s.rating)}</span> · ${eur(sessCost(s, strains))}
 <br>${comp}${planTxt}${s.note ? '<br><i>' + esc(s.note) + '</i>' : ''}</div></div>
     ${withDel ? `<button class="del" type="button" data-act="delS" data-id="${esc(s.id)}">Löschen</button>` : ''}</div>`;
 }
 function purchaseItem(p, withDel, withEdit = true){
+  if (p.kind === 'edible') {
+    const mg = edMg(p), u = p.unit;
+    const lines = [
+      `${esc(p.edType || 'Edible')} · ${p.origin === 'self' ? 'selbst gemacht' : 'gekauft'} · ${p.pre > 0 ? `${amt(p.grams, u)} insgesamt, davon ${amt(p.grams - p.pre, u)} noch da` : amt(p.grams, u)}${p.portions ? ` · ${p.portions} Portionen` : ''}`,
+      mg.t != null ? `≈ ${nf(mg.t, 0)} mg THC (≈ ${nf(mg.t / p.grams, 2)} mg/${perU(u)}${p.portions ? `, ≈ ${nf(mg.t / p.portions, 1)} mg/Portion` : ''})` : 'THC-Gehalt unbekannt',
+      mg.c != null && mg.c > 0 ? `≈ ${nf(mg.c, 0)} mg CBD` : '',
+      p.origin === 'self' && p.flowerG > 0 ? `${gr(p.flowerG)} Blüte${p.fromKey ? ' aus Bestand' : ''} · THC ${pct(p.thc)} · Ausbeute ${nf(p.eff != null ? p.eff : 80, 0)} %` : '',
+      p.price > 0 ? `${p.autoPrice ? 'Wert' : 'Kosten'} ${eur(p.price)}` : '',
+      p.note && '<i>' + esc(p.note) + '</i>'
+    ].filter(Boolean).join('<br>');
+    return `<div class="item"><div class="thumb">🍪</div>
+    <div class="body"><div class="t">${esc(p.strain)} <span class="pill">Edible</span></div><div class="d">${fmtDate(p.date)}<br>${lines}</div></div>
+    <div style="display:flex;flex-direction:column;gap:6px">${withEdit ? `<button class="del" style="color:var(--acc)" type="button" data-act="editP" data-id="${esc(p.id)}">Bearbeiten</button>` : ''}${withDel ? `<button class="del" type="button" data-act="delP" data-id="${esc(p.id)}">Löschen</button>` : ''}</div></div>`;
+  }
   const ppg = p.grams > 0 ? p.price / p.grams : 0;
   const parts = [esc(p.type), p.genetics && esc(p.genetics), p.initial && p.pre > 0 ? `${gr(p.grams)} insgesamt, davon ${gr(p.grams - p.pre)} noch da` : gr(p.grams), p.initial && !(p.price > 0) ? 'ohne Preis' : (p.initial ? 'Wert ' : '') + eur(p.price), !(p.initial && !(p.price > 0)) && eur(ppg) + '/g'].filter(Boolean).join(' · ');
   const extra = [
@@ -590,9 +621,10 @@ function renderHome(){
 
   // Bestand
   let left = 0, value = 0;
-  strains.forEach(o => { if (o.left > 0) { left += o.left; value += o.value; } });
-  const avg = globalAvgAmt(), rch = reach(left, avg);
-  const spentM = data.purchases.filter(p => !p.initial && p.date.slice(0, 7) === mk).reduce((a, p) => a + p.price, 0);
+  let edMgLeft = 0, edCnt = 0;
+  strains.forEach(o => { if (o.left > 0) { value += o.value; if (o.isEdible) { edCnt++; if (o.mgPerU != null) edMgLeft += o.left * o.mgPerU; } else left += o.left; } });
+  const avg = globalAvgAmt(strains), rch = reach(left, avg);
+  const spentM = data.purchases.filter(p => isSpend(p) && p.date.slice(0, 7) === mk).reduce((a, p) => a + p.price, 0);
   const lastS = sortS(data.sessions).slice(0, 3);
   const openPlans = data.sessions.filter(s => s.plan && !s.planStatus).length;
 
@@ -607,6 +639,7 @@ function renderHome(){
       <div class="tile"><span>Restwert</span><b>${eur(value)}</b></div>
       <div class="tile"><span>Reichweite</span><b>${rch == null ? '–' : '≈ ' + rch + ' Sessions'}</b></div>
       <div class="tile"><span>Ausgaben ${MON_S[+mk.slice(5) - 1]}</span><b>${eur(spentM)}</b></div>
+      ${edCnt ? `<div class="tile" style="grid-column:1/-1"><span>🍪 Edibles vorrätig</span><b>${edCnt} · ≈ ${nf(edMgLeft, 0)} mg THC</b></div>` : ''}
     </div>
     ${openPlans ? `<div class="hint y" data-act="goSession" style="cursor:pointer">📋 ${openPlans} Plan-Auswertung${openPlans > 1 ? 'en' : ''} offen – antippen zum Auswerten</div>` : ''}
     <div class="card"><h2>Letzte Sessions</h2>${lastS.length ? lastS.map(s => sessionItem(s, strains, false)).join('') : '<div class="mut">Noch keine Sessions.</div>'}</div>`;
@@ -620,14 +653,16 @@ function renderSession(){
   const strains = getStrains(), prev = $('#s_strain').value;
   const avail = [...strains.values()].filter(o => o.left > 0.0005).sort((a, b) => a.name.localeCompare(b.name, 'de'));
   $('#s_strain').innerHTML = avail.length
-    ? '<option value="">– Sorte wählen –</option>' + avail.map(o => `<option value="${esc(o.key)}">${esc(o.name)} – ${gr(o.left)} übrig</option>`).join('')
+    ? '<option value="">– Sorte wählen –</option>' + avail.map(o => `<option value="${esc(o.key)}">${o.isEdible ? '🍪 ' : ''}${esc(o.name)} – ${amt(o.left, o.unit)} übrig</option>`).join('')
     : '<option value="">Kein Bestand – erst Einkauf erfassen</option>';
   if (avail.some(o => o.key === prev)) $('#s_strain').value = prev;
   renderStars(); updSessHint(); updSessCost(); renderOpenPlans();
 }
 function updSessCost(){
   const o = getStrains().get($('#s_strain').value), g = parseNum($('#s_g').value);
-  $('#s_cost').textContent = (o && g > 0) ? `Kosten: ${eur(g * o.ppg)} (Ø ${eur(o.ppg)}/g)` : '';
+  $('#s_gLbl').textContent = o && o.isEdible ? `Menge (${o.unit === 'Stück' ? 'Stück' : o.unit})` : 'Menge (g)';
+  const mg = o && o.isEdible && o.mgPerU != null && g > 0 ? `≈ ${nf(g * o.mgPerU, 1)} mg THC · ` : '';
+  $('#s_cost').textContent = (o && g > 0) ? `${mg}Kosten: ${eur(g * o.ppg)}${o.ppg ? ` (Ø ${eur(o.ppg)}/${perU(o.unit)})` : ''}` : (o && o.isEdible && o.mgPerU != null ? `≈ ${nf(o.mgPerU, 2)} mg THC pro ${perU(o.unit)}` : '');
 }
 function sessWarnings(ds){
   const st = dayStatus(ds), L = data.settings.limit, c = sessOfMonth(ds.slice(0, 7)).length, w = [];
@@ -646,7 +681,7 @@ function updSessHint(){
   else $('#s_hint').innerHTML = `<div class="hint g">✅ Freier Tag (${fmtDate(ds)})<br>${cnt}</div>`;
 }
 $('#s_dt').addEventListener('input', updSessHint);
-$('#s_strain').addEventListener('change', updSessCost);
+$('#s_strain').addEventListener('change', () => { const o = getStrains().get($('#s_strain').value); if (o && o.isEdible) $('#s_method').value = 'Edible'; updSessCost(); });
 $('#s_g').addEventListener('input', updSessCost);
 let sComp = 'alone';
 const PLAN_LBL = { ja: '✅ erreicht', teilweise: '🟡 teilweise erreicht', nein: '❌ nicht erreicht' };
@@ -673,7 +708,7 @@ $('#s_save').addEventListener('click', async () => {
   if (!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}/.test(dt)) return notify('Bitte Datum und Uhrzeit angeben.');
   if (!o) return notify('Bitte eine Sorte mit Bestand wählen.');
   if (!(g > 0)) return notify('Bitte eine gültige Menge in Gramm eingeben (z. B. 0,2).');
-  if (g > o.left + 1e-9) return notify(`Die Menge ist größer als der Bestand.<br>Von <b>${esc(o.name)}</b> sind nur noch ${gr(o.left)} übrig.`);
+  if (g > o.left + 1e-9) return notify(`Die Menge ist größer als der Bestand.<br>Von <b>${esc(o.name)}</b> sind nur noch ${amt(o.left, o.unit)} übrig.`);
   const { w } = sessWarnings(dt.slice(0, 10));
   if (w.length && !(await ask(`<b>Bitte beachten:</b><br><br>${w.join('<br>')}<br><br>Trotzdem speichern?`, 'Trotzdem speichern'))) return;
   const s = { id: uid(), dt: dt.slice(0, 16), strain: o.name, grams: r3(g), method: $('#s_method').value, rating: sRating,
@@ -819,19 +854,26 @@ $('#p_save').addEventListener('click', () => {
 
 /* ---------- BESTAND ---------- */
 function renderStock(){
-  const strains = getStrains(), gAvg = globalAvgAmt();
+  const strains = getStrains(), gAvg = globalAvgAmt(strains);
   const list = [...strains.values()].sort((a, b) => (b.left > 0) - (a.left > 0) || a.name.localeCompare(b.name, 'de'));
-  const addBtn = '<button class="btn sec" type="button" data-act="addInit">+ Vorhandenen Bestand eintragen</button>';
+  const addBtn = '<div class="btns"><button class="btn sec" type="button" data-act="addInit">+ Vorhandener Bestand</button><button class="btn sec" type="button" data-act="addEdible">🍪 + Edible</button></div>';
   if (!list.length) { $('#t-stock').innerHTML = addBtn + '<div class="card"><div class="mut">Noch kein Bestand. Trag einen Einkauf oder Vorrat ein, den du schon hast.</div></div>'; return; }
   $('#t-stock').innerHTML = addBtn + list.map(o => {
     const l = o.last, share = o.bought > 0 ? Math.max(0, Math.min(1, o.left / o.bought)) : 0;
-    const rch = reach(Math.max(0, o.left), o.avgAmt || gAvg);
+    const rch = reach(Math.max(0, o.left), o.avgAmt || (o.isEdible ? null : gAvg));
+    if (o.isEdible) return `<div class="card strain" data-act="strain" data-k="${esc(o.key)}" style="${o.left <= 0 ? 'opacity:.55' : ''}">
+      <div class="item" style="padding:0"><div class="thumb">🍪</div><div class="body">
+        <div class="t">${esc(o.name)}</div>
+        <div class="d"><span class="pill">${esc(l.edType || 'Edible')}</span><span class="pill">${l.origin === 'self' ? 'selbst gemacht' : 'gekauft'}</span><br>${o.mgPerU != null ? `≈ ${nf(o.mgPerU, 2)} mg THC/${perU(o.unit)} · noch ≈ ${nf(Math.max(0, o.left) * o.mgPerU, 0)} mg` : 'THC-Gehalt unbekannt'}</div></div></div>
+      <div class="bar"><i style="width:${share * 100}%"></i></div>
+      <div class="d mut small">${amt(Math.max(0, o.left), o.unit)} übrig von ${amt(o.bought, o.unit)}${o.value ? ' · Restwert ' + eur(o.value) : ''} · Reichweite ${rch == null ? '–' : '≈ ' + rch + ' Sessions'}</div>
+    </div>`;
     return `<div class="card strain" data-act="strain" data-k="${esc(o.key)}" style="${o.left <= 0 ? 'opacity:.55' : ''}">
       <div class="item" style="padding:0">${thumbHtml(o.photo)}<div class="body">
         <div class="t">${esc(o.name)}</div>
         <div class="d"><span class="pill">${esc(l.type)}</span>${l.genetics ? `<span class="pill">${esc(l.genetics)}</span>` : ''}<br>THC ${pct(l.thc)} · CBD ${pct(l.cbd)}</div></div></div>
       <div class="bar"><i style="width:${share * 100}%"></i></div>
-      <div class="d mut small">${gr(Math.max(0, o.left))} übrig von ${gr(o.bought)} · ${o.pricedG ? eur(o.ppg) + '/g · Restwert ' + eur(o.value) : 'ohne Preis'} · Reichweite ${rch == null ? '–' : '≈ ' + rch + ' Sessions'}</div>
+      <div class="d mut small">${gr(Math.max(0, o.left))} übrig von ${gr(o.bought)}${o.edUse ? ` (${gr(o.edUse)} für Edibles)` : ''} · ${o.pricedG ? eur(o.ppg) + '/g · Restwert ' + eur(o.value) : 'ohne Preis'} · Reichweite ${rch == null ? '–' : '≈ ' + rch + ' Sessions'}</div>
     </div>`;
   }).join('');
 }
@@ -845,19 +887,20 @@ function openStrain(k){
   $('#sheet').innerHTML = `<div class="inner">
     <button class="btn sec inline" type="button" data-act="closeSheet">‹ Zurück</button>
     <h2 style="margin-top:14px;font-size:22px">${esc(o.name)}</h2>
-    <div><span class="pill">${esc(l.type)}</span>${l.genetics ? `<span class="pill">${esc(l.genetics)}</span>` : ''}${l.maker ? `<span class="pill">${esc(l.maker)}</span>` : ''}</div>
+    <div><span class="pill">${esc(o.isEdible ? (l.edType || 'Edible') : l.type)}</span>${l.genetics ? `<span class="pill">${esc(l.genetics)}</span>` : ''}${l.maker ? `<span class="pill">${esc(l.maker)}</span>` : ''}</div>
     ${photos.length ? `<div class="card"><div class="gallery">${photos.map(p => `<img src="${esc(p.src)}" alt="" data-act="lb" data-p="${esc(p.id)}" data-i="${p.i}">`).join('')}</div></div>` : ''}
     <div class="tiles">
-      <div class="tile"><span>THC / CBD (letzte Charge)</span><b>${pct(l.thc)} / ${pct(l.cbd)}</b></div>
-      <div class="tile"><span>Bestand</span><b>${gr(Math.max(0, o.left))}</b><span>von ${gr(o.bought)}</span></div>
-      <div class="tile"><span>Ø Preis</span><b>${eur(o.ppg)}/g</b></div>
+      ${o.isEdible ? `<div class="tile"><span>THC pro ${perU(o.unit)}</span><b>${o.mgPerU != null ? '≈ ' + nf(o.mgPerU, 2) + ' mg' : '–'}</b><span>${o.mgCPerU != null ? 'CBD ≈ ' + nf(o.mgCPerU, 2) + ' mg' : ''}</span></div>` : `<div class="tile"><span>THC / CBD (letzte Charge)</span><b>${pct(l.thc)} / ${pct(l.cbd)}</b></div>`}
+      <div class="tile"><span>Bestand</span><b>${amt(Math.max(0, o.left), o.unit)}</b><span>von ${amt(o.bought, o.unit)}${o.edUse ? `, ${gr(o.edUse)} für Edibles` : ''}</span></div>
+      <div class="tile"><span>Ø Preis</span><b>${o.ppg ? eur(o.ppg) + '/' + perU(o.unit) : '–'}</b></div>
       <div class="tile"><span>Ø Bewertung</span><b style="color:var(--yel)">${o.avgRating == null ? '–' : nf(o.avgRating, 1) + ' ★'}</b></div>
-      <div class="tile"><span>Ø Menge</span><b>${o.avgAmt == null ? '–' : gr(o.avgAmt)}</b></div>
+      <div class="tile"><span>Ø Menge</span><b>${o.avgAmt == null ? '–' : amt(o.avgAmt, o.unit)}</b>${o.isEdible && o.avgAmt != null && o.mgPerU != null ? `<span>≈ ${nf(o.avgAmt * o.mgPerU, 1)} mg THC</span>` : ''}</div>
       <div class="tile"><span>Pläne erreicht</span><b>${o.planEval ? o.planDone + '/' + o.planEval : '–'}</b></div>
     </div>
     <div class="card"><h3 style="margin-top:0">Terpene</h3><div>${o.terpenes ? esc(o.terpenes) : '<span class="mut">–</span>'}</div>
       <h3>Gesellschaft</h3><div>${symTxt}</div></div>
-    <div class="card"><h2>Einkäufe (${o.purchases.length})</h2>${[...o.purchases].reverse().map(p => purchaseItem(p, false)).join('')}</div>
+    ${o.edibles ? `<div class="card"><h2>Daraus gemacht</h2>${o.edibles.map(p => purchaseItem(p, false)).join('')}</div>` : ''}
+    <div class="card"><h2>${o.isEdible ? 'Einträge' : 'Einkäufe'} (${o.purchases.length})</h2>${[...o.purchases].reverse().map(p => purchaseItem(p, false)).join('')}</div>
     <div class="card"><h2>Sessions (${o.sessions.length})</h2>${o.sessions.length ? sortS(o.sessions).map(s => sessionItem(s, strains, false)).join('') : '<div class="mut">Noch keine Sessions.</div>'}</div>
   </div>`;
   $('#sheet').classList.remove('hidden'); $('#sheet').scrollTop = 0;
@@ -1011,6 +1054,163 @@ function renderLeader(){
   if (ppl.length > 1) $('#mg_b').selectedIndex = 1;
 }
 
+
+/* ---------- EDIBLES ---------- */
+const ED_TYPES = ['Butter','Öl','Kekse/Gebäck','Brownies','Gummies/Süßes','Schokolade','Tinktur','Getränk','Sonstiges'];
+let edEdit = null, edOrigin = 'self';
+function edibleForm(p){
+  edEdit = p ? p.id : null; edOrigin = p ? p.origin : 'self';
+  const strains = getStrains();
+  const flowers = [...strains.values()].filter(o => !o.isEdible && (o.left > 0.0005 || (p && p.fromKey === o.key))).sort((a, b) => a.name.localeCompare(b.name, 'de'));
+  const v = x => x == null ? '' : String(x).replace('.', ',');
+  const opt = (arr, sel) => arr.map(x => `<option${x === sel ? ' selected' : ''}>${esc(x)}</option>`).join('');
+  $('#sheet').innerHTML = `<div class="inner">
+    <button class="btn sec inline" type="button" data-act="closeSheet">‹ Zurück</button>
+    <h2 style="margin-top:14px;font-size:22px">${p ? 'Edible bearbeiten' : 'Edible hinzufügen'}</h2>
+    <div class="card">
+      <label for="ed_name">Name</label>
+      <input id="ed_name" placeholder="z. B. Cannabutter Amnesia" autocomplete="off" value="${esc(p ? p.strain : '')}">
+      <div class="row">
+        <div><label for="ed_type">Art</label><select id="ed_type">${opt(ED_TYPES, p ? p.edType : 'Butter')}</select></div>
+        <div><label for="ed_date">Hergestellt / gekauft am</label><input id="ed_date" type="date" value="${p ? p.date : today()}"></div>
+      </div>
+      <label>Herkunft</label>
+      <div class="seg" id="ed_origin"><button type="button" data-act="edOrigin" data-v="self">Selbst gemacht</button><button type="button" data-act="edOrigin" data-v="bought">Gekauft / bekommen</button></div>
+      <div class="row">
+        <div><label for="ed_amt">Menge insgesamt</label><input id="ed_amt" inputmode="decimal" placeholder="z. B. 250" autocomplete="off" value="${p ? v(p.grams) : ''}"></div>
+        <div><label for="ed_unit">Einheit</label><select id="ed_unit">${['g','ml','Stück'].map(u => `<option value="${u}"${p && p.unit === u ? ' selected' : ''}>${u}</option>`).join('')}</select></div>
+      </div>
+      <div class="row">
+        <div><label for="ed_port">Portionen (optional)</label><input id="ed_port" inputmode="numeric" placeholder="z. B. 12" autocomplete="off" value="${p && p.portions ? p.portions : ''}"></div>
+        <div><label for="ed_have">Davon noch da</label><input id="ed_have" inputmode="decimal" placeholder="leer = alles" autocomplete="off" value="${p && p.pre > 0 ? v(r3(p.grams - p.pre)) : ''}"></div>
+      </div>
+    </div>
+    <div class="card" id="ed_self">
+      <h2>Herstellung</h2>
+      <label for="ed_from">Blüte aus deinem Bestand</label>
+      <select id="ed_from"><option value="">Nicht aus meinem Bestand</option>${flowers.map(o => `<option value="${esc(o.key)}"${p && p.fromKey === o.key ? ' selected' : ''}>${esc(o.name)} – ${gr(Math.max(0, o.left) + (p && p.fromKey === o.key ? p.flowerG : 0))} übrig</option>`).join('')}</select>
+      <div id="ed_fromHint" class="mut small" style="margin-top:6px"></div>
+      <label for="ed_fg">Blüte verwendet (g)</label>
+      <input id="ed_fg" inputmode="decimal" placeholder="z. B. 5" autocomplete="off" value="${p && p.flowerG ? v(p.flowerG) : ''}">
+      <div class="row">
+        <div><label for="ed_thc">THC % der Blüte</label><input id="ed_thc" inputmode="decimal" autocomplete="off" value="${p && p.origin === 'self' ? v(p.thc) : ''}"></div>
+        <div><label for="ed_cbd">CBD % der Blüte</label><input id="ed_cbd" inputmode="decimal" autocomplete="off" value="${p && p.origin === 'self' ? v(p.cbd) : ''}"></div>
+      </div>
+      <label for="ed_eff">Ausbeute (%)</label>
+      <input id="ed_eff" inputmode="decimal" autocomplete="off" value="${p && p.eff != null ? v(p.eff) : '80'}">
+      <div class="mut small" style="margin-top:6px">Beim Decarboxylieren und Einkochen geht Wirkstoff verloren. 80 % ist eher hoch angesetzt – so schätzt du die Stärke lieber zu hoch als zu niedrig.</div>
+    </div>
+    <div class="card hidden" id="ed_bought">
+      <h2>Wirkstoffgehalt</h2>
+      <div class="row">
+        <div><label for="ed_mgu">THC mg pro <span class="ed_u">g</span></label><input id="ed_mgu" inputmode="decimal" autocomplete="off" value="${p && p.origin === 'bought' && p.mgUnit != null ? v(p.mgUnit) : ''}"></div>
+        <div><label for="ed_mgc">CBD mg pro <span class="ed_u">g</span></label><input id="ed_mgc" inputmode="decimal" autocomplete="off" value="${p && p.origin === 'bought' && p.mgUnitCbd != null ? v(p.mgUnitCbd) : ''}"></div>
+      </div>
+      <div class="mut small" style="margin-top:6px">Steht meist auf der Packung. Leer lassen, wenn unbekannt.</div>
+    </div>
+    <div class="card">
+      <label for="ed_price" style="margin-top:0">Kosten / Wert in € (optional)</label>
+      <input id="ed_price" inputmode="decimal" autocomplete="off" value="${p && p.price > 0 && !p.autoPrice ? v(p.price) : ''}">
+      <div id="ed_priceHint" class="mut small" style="margin-top:6px"></div>
+      <label for="ed_note">Notiz</label>
+      <textarea id="ed_note" rows="2" placeholder="z. B. Rezept, Haltbarkeit, Wirkung">${esc(p ? p.note : '')}</textarea>
+      <div id="ed_calc"></div>
+      <button class="btn" type="button" data-act="edSave">${p ? 'Änderungen speichern' : 'Edible speichern'}</button>
+    </div>
+  </div>`;
+  $('#sheet').classList.remove('hidden'); $('#sheet').scrollTop = 0;
+  document.body.style.overflow = 'hidden';
+  setEdOrigin(edOrigin);
+}
+function setEdOrigin(v){
+  edOrigin = v;
+  document.querySelectorAll('#ed_origin button').forEach(b => b.classList.toggle('on', b.dataset.v === v));
+  $('#ed_self').classList.toggle('hidden', v !== 'self');
+  $('#ed_bought').classList.toggle('hidden', v !== 'bought');
+  updEdCalc();
+}
+function readEd(){
+  const g = id => parseNum($(id).value);
+  const unit = $('#ed_unit').value;
+  return { unit, amt: g('#ed_amt'), port: Math.round(g('#ed_port') || 0), have: g('#ed_have'), fg: g('#ed_fg'), from: $('#ed_from').value,
+    thc: g('#ed_thc'), cbd: g('#ed_cbd'), eff: g('#ed_eff'), mgu: g('#ed_mgu'), mgc: g('#ed_mgc'), price: g('#ed_price') };
+}
+function updEdCalc(){
+  if (!$('#ed_calc')) return;
+  const e = readEd(), strains = getStrains(), src = edOrigin === 'self' && e.from ? strains.get(e.from) : null, uName = e.unit === 'Stück' ? 'Stück' : e.unit;
+  document.querySelectorAll('.ed_u').forEach(x => x.textContent = uName);
+  if (src) {
+    const l = src.last;
+    if (!$('#ed_thc').value && l.thc != null) $('#ed_thc').value = String(l.thc).replace('.', ',');
+    if (!$('#ed_cbd').value && l.cbd != null) $('#ed_cbd').value = String(l.cbd).replace('.', ',');
+    $('#ed_fromHint').textContent = 'Die verwendete Blüte wird von dieser Sorte abgezogen (zählt nicht als Session).';
+  } else $('#ed_fromHint').textContent = '';
+  const e2 = readEd();
+  let auto = null;
+  if (edOrigin === 'self' && src && e2.fg > 0) auto = e2.fg * src.ppg;
+  $('#ed_priceHint').textContent = auto ? `Leer lassen = Wert der Blüte: ${eur(auto)} (${gr(e2.fg)} × ${eur(src.ppg)}/g)` : '';
+  const tmp = edibleEntry(e2, true);
+  if (!(e2.amt > 0)) { $('#ed_calc').innerHTML = ''; return; }
+  const lines = [];
+  if (tmp.mgT != null) {
+    lines.push(`<b>≈ ${nf(tmp.mgT, 0)} mg THC</b> insgesamt`);
+    lines.push(`≈ ${nf(tmp.mgT / e2.amt, 2)} mg THC pro ${uName === 'Stück' ? 'Stück' : '1 ' + uName}`);
+    if (e2.port > 0) lines.push(`≈ ${nf(tmp.mgT / e2.port, 1)} mg THC pro Portion (${e2.port} Portionen)`);
+  } else lines.push('THC-Gehalt unbekannt – trag THC % und Blütenmenge ein' + (edOrigin === 'bought' ? ' bzw. mg pro Einheit' : ''));
+  if (tmp.mgC != null && tmp.mgC > 0) lines.push(`≈ ${nf(tmp.mgC, 0)} mg CBD insgesamt${e2.port > 0 ? ` · ≈ ${nf(tmp.mgC / e2.port, 1)} mg pro Portion` : ''}`);
+  $('#ed_calc').innerHTML = `<div class="hint g">${lines.join('<br>')}</div><div class="hint n">⚠️ Nur eine Schätzung – der echte Gehalt kann stark abweichen und ist oft ungleich verteilt. Edibles wirken erst nach ca. 30–120 Minuten und deutlich länger als Rauchen oder Vapen.</div>`;
+}
+function edibleEntry(e, preview){
+  const mgT = edOrigin === 'self' ? ((e.fg > 0 && e.thc != null) ? e.fg * e.thc * 10 * ((e.eff != null ? e.eff : 80) / 100) : null)
+                                  : (e.mgu != null && e.amt > 0 ? e.mgu * e.amt : null);
+  const mgC = edOrigin === 'self' ? ((e.fg > 0 && e.cbd != null) ? e.fg * e.cbd * 10 * ((e.eff != null ? e.eff : 80) / 100) : null)
+                                  : (e.mgc != null && e.amt > 0 ? e.mgc * e.amt : null);
+  return { mgT, mgC };
+}
+async function saveEdible(){
+  const e = readEd(), name = $('#ed_name').value.trim(), strains = getStrains();
+  const old = edEdit ? data.purchases.find(x => x.id === edEdit) : null;
+  if (!name) return notify('Bitte einen Namen eingeben, z. B. „Cannabutter Amnesia“.');
+  const same = strains.get(skey(name));
+  if (same && !same.isEdible) return notify(`„${esc(name)}“ gibt es schon als Blüten-Sorte. Nimm einen anderen Namen, z. B. „Butter ${esc(name)}“.`);
+  if (!(e.amt > 0)) return notify('Bitte die Menge insgesamt angeben.');
+  if ($('#ed_have').value.trim() && (e.have == null || e.have < 0)) return notify('„Davon noch da“ ist keine gültige Zahl.');
+  const have = e.have == null ? e.amt : e.have;
+  if (have > e.amt + 1e-9) return notify('„Noch da“ kann nicht mehr sein als „Insgesamt“.');
+  if ($('#ed_price').value.trim() && (e.price == null || e.price < 0)) return notify('Der Preis ist keine gültige Zahl.');
+  const self = edOrigin === 'self';
+  if (self && $('#ed_fg').value.trim() && !(e.fg > 0)) return notify('Die Blütenmenge ist keine gültige Zahl.');
+  if (self && e.eff != null && (e.eff <= 0 || e.eff > 100)) return notify('Die Ausbeute muss zwischen 1 und 100 % liegen.');
+  const src = self && e.from ? strains.get(e.from) : null;
+  if (src && !(e.fg > 0)) return notify('Bitte angeben, wie viel Gramm Blüte du verwendet hast.');
+  if (src) {
+    const avail = Math.max(0, src.left) + (old && old.fromKey === src.key ? old.flowerG : 0);
+    if (e.fg > avail + 1e-9) return notify(`Von <b>${esc(src.name)}</b> sind nur ${gr(avail)} im Bestand.`);
+  }
+  const autoPrice = e.price == null;
+  const price = e.price != null ? e.price : (src ? e.fg * src.ppg : 0);
+  const p = { id: old ? old.id : uid(), date: isDate($('#ed_date').value) ? $('#ed_date').value : today(), strain: same ? same.name : name,
+    type: 'Edible', genetics: '', kind: 'edible', edType: $('#ed_type').value, origin: edOrigin, unit: e.unit,
+    grams: r3(e.amt), pre: r3(e.amt - have), portions: e.port > 0 ? e.port : null, initial: false,
+    flowerG: self && e.fg > 0 ? r3(e.fg) : 0, fromKey: src ? src.key : '', thc: self ? e.thc : null, cbd: self ? e.cbd : null,
+    eff: self ? (e.eff != null ? e.eff : 80) : null, mgUnit: self ? null : e.mgu, mgUnitCbd: self ? null : e.mgc,
+    price: Math.round(price * 100) / 100, autoPrice: autoPrice && !!src, note: $('#ed_note').value.trim(),
+    maker: '', batch: '', terpenes: '', pharmacy: '', photos: old ? old.photos : [] };
+  if (same && old && skey(old.strain) === skey(name) && same.purchases.every(x => x.id === old.id)) p.strain = name;
+  const backup = data.purchases.slice(), sBackup = data.sessions.map(x => Object.assign({}, x));
+  if (old) {
+    data.purchases = data.purchases.map(x => x.id === old.id ? p : x);
+    if (skey(old.strain) !== skey(p.strain) && !data.purchases.some(x => skey(x.strain) === skey(old.strain)))
+      data.sessions.forEach(x => { if (skey(x.strain) === skey(old.strain)) x.strain = p.strain; });
+  } else data.purchases.push(p);
+  const bad = [...getStrains().values()].find(o => o.left < -0.0005);
+  if (bad) { data.purchases = backup; data.sessions = sBackup; return notify(`So geht das nicht: Von <b>${esc(bad.name)}</b> wäre dann zu wenig im Bestand.`); }
+  if (!save()) { data.purchases = backup; data.sessions = sBackup; return notify('Speichern fehlgeschlagen – Speicher voll.'); }
+  closeSheet(); edEdit = null; toast(old ? 'Edible aktualisiert' : 'Edible gespeichert'); show('stock');
+}
+document.addEventListener('input', e => { if (e.target.closest && e.target.closest('#sheet') && document.getElementById('ed_calc')) updEdCalc(); });
+document.addEventListener('change', e => { if (e.target.closest && e.target.closest('#sheet') && document.getElementById('ed_calc')) updEdCalc(); });
+
 /* ---------- STATISTIK ---------- */
 function bars(items, opt = {}){
   const W = 330, H = 180, pl = 26, pb = 22, pt = 18, ih = H - pb - pt;
@@ -1038,8 +1238,10 @@ function lastMonths(n){
 }
 function renderStats(){
   const strains = getStrains(), L = data.settings.limit, S = data.sessions;
-  const spent = data.purchases.filter(p => !p.initial).reduce((a, p) => a + p.price, 0);
-  const used = S.reduce((a, s) => a + s.grams, 0);
+  const spent = data.purchases.filter(isSpend).reduce((a, p) => a + p.price, 0);
+  const FS = flowerSess(strains), used = FS.reduce((a, s) => a + s.grams, 0);
+  const edS = S.filter(s => { const o = strains.get(skey(s.strain)); return o && o.isEdible; });
+  const edMgUsed = edS.reduce((a, s) => { const o = strains.get(skey(s.strain)); return a + (o.mgPerU != null ? s.grams * o.mgPerU : 0); }, 0);
   const costAll = S.reduce((a, s) => a + sessCost(s, strains), 0);
   const freeCnt = S.filter(s => dayStatus(s.dt.slice(0, 10)).free).length;
   let mIn = 0, mAll = 0;
@@ -1051,20 +1253,21 @@ function renderStats(){
   const pEv = S.filter(s => s.plan && s.planStatus);
   $('#statTiles').innerHTML = `
     <div class="tile"><span>Insgesamt ausgegeben</span><b>${eur(spent)}</b></div>
-    <div class="tile"><span>Insgesamt verbraucht</span><b>${gr(used)}</b></div>
+    <div class="tile"><span>Blüte verbraucht</span><b>${gr(used)}</b></div>
     <div class="tile"><span>Ø Kosten / Session</span><b>${S.length ? eur(costAll / S.length) : '–'}</b></div>
-    <div class="tile"><span>Ø Menge / Session</span><b>${S.length ? gr(used / S.length) : '–'}</b></div>
+    <div class="tile"><span>Ø Blüte / Session</span><b>${FS.length ? gr(used / FS.length) : '–'}</b></div>
     <div class="tile"><span>Sessions an freien Tagen</span><b>${freeCnt}/${S.length}</b></div>
     <div class="tile"><span>Monate im Limit</span><b>${mIn}/${mAll}</b></div>
     <div class="tile"><span>Pläne erreicht</span><b>${pEv.filter(s => s.planStatus === 'ja').length}/${pEv.length}</b></div>
-    <div class="tile"><span>Mit anderen</span><b>${S.filter(s => s.company === 'with').length}/${S.length}</b></div>`;
+    <div class="tile"><span>Mit anderen</span><b>${S.filter(s => s.company === 'with').length}/${S.length}</b></div>
+    ${edS.length ? `<div class="tile" style="grid-column:1/-1"><span>🍪 Edible-Sessions</span><b>${edS.length} · ≈ ${nf(edMgUsed, 0)} mg THC</b></div>` : ''}`;
   const months = lastMonths(6);
   $('#chartSess').innerHTML = bars(months.map(mk => { const c = sessOfMonth(mk).length; return { l: MON_S[+mk.slice(5) - 1], v: c, t: String(c), c: c > L ? '#eb5757' : c === L ? '#f2c94c' : '#4cbb7f' }; }), { limit: L });
-  $('#chartSpend').innerHTML = bars(months.map(mk => { const v = data.purchases.filter(p => !p.initial && p.date.slice(0, 7) === mk).reduce((a, p) => a + p.price, 0); return { l: MON_S[+mk.slice(5) - 1], v, t: v ? Math.round(v) + ' €' : '0', c: '#4cbb7f' }; }));
+  $('#chartSpend').innerHTML = bars(months.map(mk => { const v = data.purchases.filter(p => isSpend(p) && p.date.slice(0, 7) === mk).reduce((a, p) => a + p.price, 0); return { l: MON_S[+mk.slice(5) - 1], v, t: v ? Math.round(v) + ' €' : '0', c: '#4cbb7f' }; }));
   const rank = [...strains.values()].filter(o => o.avgRating != null).sort((a, b) => b.avgRating - a.avgRating);
   $('#ranking').innerHTML = rank.length ? rank.map((o, i) => `<div class="item"><div class="thumb" style="font-size:18px;font-weight:700;color:var(--acc)">${i + 1}</div>
     <div class="body"><div class="t">${esc(o.name)} <span style="color:var(--yel)">${nf(o.avgRating, 1)} ★</span></div>
-    <div class="d">${o.sessions.length} Session${o.sessions.length === 1 ? '' : 's'} · Ø ${gr(o.avgAmt)} · Pläne erreicht ${o.planEval ? o.planDone + '/' + o.planEval : '–'}</div></div></div>`).join('')
+    <div class="d">${o.sessions.length} Session${o.sessions.length === 1 ? '' : 's'} · Ø ${amt(o.avgAmt, o.unit)} · Pläne erreicht ${o.planEval ? o.planDone + '/' + o.planEval : '–'}</div></div></div>`).join('')
     : '<div class="mut">Noch keine bewerteten Sessions.</div>';
   const all = sortS(S);
   $('#allSess').innerHTML = all.length ? all.map(s => sessionItem(s, strains, true)).join('') : '<div class="mut">Noch keine Sessions.</div>';
@@ -1118,8 +1321,8 @@ $('#b_csv').addEventListener('click', () => {
   sortS(data.sessions).reverse().forEach(s => rows.push([s.dt.slice(0, 10), s.dt.slice(11, 16), s.strain, n(s.grams), s.method, s.rating || '', s.company === 'with' ? 'mit anderen' : 'alleine', s.with, s.plan, s.planStatus, s.planNote, n(Math.round(sessCost(s, strains) * 100) / 100), s.note]));
   rows.push([]);
   rows.push(['EINKÄUFE']);
-  rows.push(['Datum','Typ','Sorte','Art','Genetik','Menge (g)','Preis (€)','€/g','THC %','CBD %','Hersteller','Charge','Terpene','Apotheke','Fotos','Notiz']);
-  sortP(data.purchases).forEach(p => rows.push([p.date, p.initial ? 'Vorrat' : 'Kauf', p.strain, p.type, p.genetics, n(p.grams), n(p.price), n(p.grams > 0 ? Math.round(p.price / p.grams * 100) / 100 : null), n(p.thc), n(p.cbd), p.maker, p.batch, p.terpenes, p.pharmacy, p.photos.length, p.note]));
+  rows.push(['Datum','Typ','Sorte','Art','Genetik','Menge','Einheit','Preis (€)','€/Einheit','THC %','CBD %','Blüte verwendet (g)','Ausbeute %','THC mg gesamt (Schätzung)','Hersteller','Charge','Terpene','Apotheke','Fotos','Notiz']);
+  sortP(data.purchases).forEach(p => rows.push([p.date, p.kind === 'edible' ? 'Edible' : p.initial ? 'Vorrat' : 'Kauf', p.strain, p.kind === 'edible' ? p.edType : p.type, p.genetics, n(p.grams), p.unit || 'g', n(p.price), n(p.grams > 0 ? Math.round(p.price / p.grams * 100) / 100 : null), n(p.thc), n(p.cbd), n(p.flowerG || null), n(p.eff), n(edMg(p).t != null ? Math.round(edMg(p).t) : null), p.maker, p.batch, p.terpenes, p.pharmacy, p.photos.length, p.note]));
   rows.push([]);
   rows.push(['KLAUSUREN']);
   rows.push(['Datum','Fach']);
@@ -1172,7 +1375,10 @@ document.addEventListener('click', async e => {
     delete evSel[id]; toast('Auswertung gespeichert'); renderTab();
   }
   else if (a === 'addInit') { resetBuyForm(); $('#p_init').checked = true; updInitMode(); show('buy'); }
-  else if (a === 'editP') startEdit(id);
+  else if (a === 'editP') { const p = data.purchases.find(x => x.id === id); if (p && p.kind === 'edible') edibleForm(p); else startEdit(id); }
+  else if (a === 'addEdible') edibleForm(null);
+  else if (a === 'edOrigin') setEdOrigin(el.dataset.v);
+  else if (a === 'edSave') saveEdible();
   else if (a === 'closeSheet') closeSheet();
   else if (a === 'lb') {
     const p = data.purchases.find(x => x.id === el.dataset.p);
@@ -1188,7 +1394,7 @@ document.addEventListener('click', async e => {
   }
   else if (a === 'delP') {
     const p = data.purchases.find(x => x.id === id); if (!p) return;
-    if (!(await ask(`Einkauf „${esc(p.strain)}“ vom ${fmtDate(p.date)} (${gr(p.grams)}) löschen?${p.photos.length ? '<br>Die Fotos werden ebenfalls gelöscht.' : ''}`, 'Löschen', 'Abbrechen', true))) return;
+    if (!(await ask(`Einkauf „${esc(p.strain)}“ vom ${fmtDate(p.date)} (${amt(p.grams, p.unit)}) löschen?${p.photos.length ? '<br>Die Fotos werden ebenfalls gelöscht.' : ''}`, 'Löschen', 'Abbrechen', true))) return;
     data.purchases = data.purchases.filter(x => x.id !== id); save(); toast('Einkauf gelöscht'); renderTab();
   }
   else if (a === 'delE') {
