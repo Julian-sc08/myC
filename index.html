@@ -131,7 +131,7 @@ nav button.on .ic{filter:none;opacity:1}
 <!-- SESSION -->
 <section id="t-session" class="tab">
   <div class="card">
-    <h2>Neue Session</h2>
+    <h2 id="s_title">Neue Session</h2>
     <label for="s_dt">Datum &amp; Uhrzeit</label>
     <input id="s_dt" type="datetime-local">
     <label for="s_strain">Sorte</label>
@@ -151,9 +151,16 @@ nav button.on .ic{filter:none;opacity:1}
     <div id="s_othersWrap" class="hidden"><label>Wie viel haben die anderen genommen? <span class="mut small">(wird auch vom Bestand abgezogen)</span></label><div id="s_others"></div></div>
     <label for="s_plan">Plan – das will ich erledigen</label>
     <textarea id="s_plan" rows="2" placeholder="z. B. Zimmer aufräumen, Film schauen"></textarea>
+    <div id="s_evalWrap" class="hidden">
+      <label>Plan erreicht?</label>
+      <div class="seg ev" id="s_eval"><button type="button" data-act="sEval" data-v="">Offen</button><button type="button" data-act="sEval" data-v="ja">Ja</button><button type="button" data-act="sEval" data-v="teilweise">Teilweise</button><button type="button" data-act="sEval" data-v="nein">Nein</button></div>
+      <label for="s_planNote">Was stattdessen gemacht / Notiz zum Plan</label>
+      <textarea id="s_planNote" rows="2"></textarea>
+    </div>
     <label for="s_note">Notizen</label>
     <textarea id="s_note" rows="2"></textarea>
     <button class="btn" id="s_save" type="button">Session speichern</button>
+    <button class="btn sec hidden" id="s_cancel" type="button">Bearbeiten abbrechen</button>
     <div id="s_hint"></div>
   </div>
   <div id="s_open"></div>
@@ -557,7 +564,7 @@ function sessionItem(s, strains, withDel){
     <div class="body"><div class="t">${esc(name)} · ${amt(s.grams, o && o.unit)}${o && o.isEdible && o.mgPerU != null ? ` <span class="mut small">(≈ ${nf(s.grams * o.mgPerU, 0)} mg THC)</span>` : ''}</div>
     <div class="d">${fmtDT(s.dt)}<br>${esc(s.method)} · <span style="color:var(--yel)">${stars(s.rating)}</span> · ${eur(sessCost(s, strains))}
 <br>${comp}${planTxt}${s.note ? '<br><i>' + esc(s.note) + '</i>' : ''}</div></div>
-    ${withDel ? `<button class="del" type="button" data-act="delS" data-id="${esc(s.id)}">Löschen</button>` : ''}</div>`;
+    <div style="display:flex;flex-direction:column;gap:6px"><button class="del" style="color:var(--acc)" type="button" data-act="editS" data-id="${esc(s.id)}">Bearbeiten</button>${withDel ? `<button class="del" type="button" data-act="delS" data-id="${esc(s.id)}">Löschen</button>` : ''}</div></div>`;
 }
 function purchaseItem(p, withDel, withEdit = true){
   if (p.kind === 'edible') {
@@ -655,9 +662,11 @@ function renderStars(){ $('#s_stars').innerHTML = [1,2,3,4,5].map(i => `<button 
 function renderSession(){
   if (!$('#s_dt').value) $('#s_dt').value = nowDT();
   const strains = getStrains(), prev = $('#s_strain').value;
-  const avail = [...strains.values()].filter(o => o.left > 0.0005).sort((a, b) => a.name.localeCompare(b.name, 'de'));
+  const ed = sessEditId ? data.sessions.find(x => x.id === sessEditId) : null, edKey = ed ? skey(ed.strain) : null;
+  const back = o => o.key === edKey ? ed.grams + (ed.othersAmt || 0) : 0;
+  const avail = [...strains.values()].filter(o => o.left + back(o) > 0.0005).sort((a, b) => a.name.localeCompare(b.name, 'de'));
   $('#s_strain').innerHTML = avail.length
-    ? '<option value="">– Sorte wählen –</option>' + avail.map(o => `<option value="${esc(o.key)}">${o.isEdible ? '🍪 ' : ''}${esc(o.name)} – ${amt(o.left, o.unit)} übrig</option>`).join('')
+    ? '<option value="">– Sorte wählen –</option>' + avail.map(o => `<option value="${esc(o.key)}">${o.isEdible ? '🍪 ' : ''}${esc(o.name)} – ${amt(o.left + back(o), o.unit)} übrig</option>`).join('')
     : '<option value="">Kein Bestand – erst Einkauf erfassen</option>';
   if (avail.some(o => o.key === prev)) $('#s_strain').value = prev;
   renderStars(); updSessHint(); updOthers(); renderOpenPlans();
@@ -689,7 +698,33 @@ function updSessHint(){
 $('#s_dt').addEventListener('input', updSessHint);
 $('#s_strain').addEventListener('change', () => { const o = getStrains().get($('#s_strain').value); if (o && o.isEdible) $('#s_method').value = 'Edible'; updOthers(); });
 $('#s_g').addEventListener('input', updSessCost);
-let sComp = 'alone';
+let sComp = 'alone', sessEditId = null, sEvalV = '';
+function setEval(v){ sEvalV = v; document.querySelectorAll('#s_eval button').forEach(b => b.classList.toggle('on', b.dataset.v === v)); }
+function resetSessForm(){
+  sessEditId = null; sEvalV = '';
+  $('#s_g').value = ''; $('#s_note').value = ''; $('#s_plan').value = ''; $('#s_with').value = ''; $('#s_planNote').value = ''; sRating = 0;
+  Object.keys(othersVals).forEach(k => delete othersVals[k]); $('#s_others').innerHTML = ''; setComp('alone');
+  $('#s_dt').value = nowDT(); $('#s_method').value = 'Vaporizer';
+  $('#s_title').textContent = 'Neue Session'; $('#s_save').textContent = 'Session speichern';
+  $('#s_cancel').classList.add('hidden'); $('#s_evalWrap').classList.add('hidden');
+}
+function startSessEdit(id){
+  const s = data.sessions.find(x => x.id === id); if (!s) return;
+  closeSheet(); sessEditId = id;
+  show('session');
+  const v = x => x == null ? '' : String(x).replace('.', ',');
+  $('#s_dt').value = s.dt; $('#s_strain').value = skey(s.strain); $('#s_g').value = v(s.grams);
+  if (![...$('#s_method').options].some(o => o.value === s.method)) $('#s_method').insertAdjacentHTML('beforeend', `<option>${esc(s.method)}</option>`);
+  $('#s_method').value = s.method; sRating = s.rating || 0; renderStars();
+  $('#s_with').value = s.with || ''; $('#s_plan').value = s.plan || ''; $('#s_note').value = s.note || ''; $('#s_planNote').value = s.planNote || '';
+  Object.keys(othersVals).forEach(k => delete othersVals[k]); (s.others || []).forEach(x => othersVals[x.name] = v(x.amt));
+  $('#s_others').innerHTML = '';
+  setComp(s.company === 'with' ? 'with' : 'alone');
+  setEval(s.planStatus || ''); $('#s_evalWrap').classList.remove('hidden');
+  $('#s_title').textContent = 'Session bearbeiten'; $('#s_save').textContent = 'Änderungen speichern'; $('#s_cancel').classList.remove('hidden');
+  updSessHint(); updSessCost(); window.scrollTo(0, 0);
+}
+$('#s_cancel').addEventListener('click', () => { resetSessForm(); renderSession(); toast('Bearbeiten abgebrochen'); });
 const PLAN_LBL = { ja: '✅ erreicht', teilweise: '🟡 teilweise erreicht', nein: '❌ nicht erreicht' };
 function setComp(v){ sComp = v; document.querySelectorAll('#s_comp button').forEach(b => b.classList.toggle('on', b.dataset.v === v)); $('#s_withWrap').classList.toggle('hidden', v !== 'with'); updOthers(); }
 const othersVals = {};
@@ -729,23 +764,24 @@ function renderOpenPlans(){
 }
 $('#s_save').addEventListener('click', async () => {
   const dt = $('#s_dt').value, k = $('#s_strain').value, g = parseNum($('#s_g').value);
-  const o = getStrains().get(k);
+  const o = getStrains().get(k), old = sessEditId ? data.sessions.find(x => x.id === sessEditId) : null;
+  const back = old && o && skey(old.strain) === o.key ? old.grams + (old.othersAmt || 0) : 0;
   if (!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}/.test(dt)) return notify('Bitte Datum und Uhrzeit angeben.');
   if (!o) return notify('Bitte eine Sorte mit Bestand wählen.');
   if (!(g > 0)) return notify('Bitte eine gültige Menge in Gramm eingeben (z. B. 0,2).');
   const oth = readOthers();
   if (oth.bad) return notify('Bei den anderen steht eine ungültige Menge.');
-  if (g + oth.total > o.left + 1e-9) return notify(`Die Menge ist größer als der Bestand.<br>Von <b>${esc(o.name)}</b> sind nur noch ${amt(o.left, o.unit)} übrig${oth.total ? ` (du ${amt(g, o.unit)} + andere ${amt(oth.total, o.unit)})` : ''}.`);
+  if (g + oth.total > o.left + back + 1e-9) return notify(`Die Menge ist größer als der Bestand.<br>Von <b>${esc(o.name)}</b> sind nur noch ${amt(o.left + back, o.unit)} übrig${oth.total ? ` (du ${amt(g, o.unit)} + andere ${amt(oth.total, o.unit)})` : ''}.`);
   const { w } = sessWarnings(dt.slice(0, 10));
-  if (w.length && !(await ask(`<b>Bitte beachten:</b><br><br>${w.join('<br>')}<br><br>Trotzdem speichern?`, 'Trotzdem speichern'))) return;
-  const s = { id: uid(), dt: dt.slice(0, 16), strain: o.name, grams: r3(g), method: $('#s_method').value, rating: sRating,
-    company: sComp, with: sComp === 'with' ? $('#s_with').value.trim() : '', plan: $('#s_plan').value.trim(), planStatus: '', planNote: '',
+  if (w.length && !(old && old.dt.slice(0, 10) === dt.slice(0, 10)) && !(await ask(`<b>Bitte beachten:</b><br><br>${w.join('<br>')}<br><br>Trotzdem speichern?`, 'Trotzdem speichern'))) return;
+  const s = { id: old ? old.id : uid(), dt: dt.slice(0, 16), strain: o.name, grams: r3(g), method: $('#s_method').value, rating: sRating,
+    company: sComp, with: sComp === 'with' ? $('#s_with').value.trim() : '', plan: $('#s_plan').value.trim(), planStatus: old && $('#s_plan').value.trim() ? sEvalV : '', planNote: old ? $('#s_planNote').value.trim() : '',
     note: $('#s_note').value.trim(), others: oth.list, othersAmt: oth.total };
-  data.sessions.push(s);
-  if (!save()) { data.sessions.pop(); return notify('Speichern fehlgeschlagen – der Speicher ist voll. Lösche alte Fotos oder mach ein Backup.'); }
-  $('#s_g').value = ''; $('#s_note').value = ''; $('#s_plan').value = ''; $('#s_with').value = ''; sRating = 0; Object.keys(othersVals).forEach(k => delete othersVals[k]); $('#s_others').innerHTML = ''; setComp('alone');
-  $('#s_dt').value = nowDT();
-  toast('Session gespeichert');
+  const sBackup = data.sessions.slice();
+  if (old) data.sessions = data.sessions.map(x => x.id === old.id ? s : x); else data.sessions.push(s);
+  if (!save()) { data.sessions = sBackup; return notify('Speichern fehlgeschlagen – der Speicher ist voll. Lösche alte Fotos oder mach ein Backup.'); }
+  resetSessForm();
+  toast(old ? 'Session aktualisiert' : 'Session gespeichert');
   renderSession();
   if (s.plan) { const c = document.getElementById('ev-' + s.id); if (c) c.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
 });
@@ -1373,6 +1409,8 @@ document.addEventListener('click', async e => {
   else if (a === 'rmPhoto') { pPhotos.splice(+el.dataset.i, 1); renderPhotoPrev(); }
   else if (a === 'strain') openStrain(el.dataset.k);
   else if (a === 'comp') setComp(el.dataset.v);
+  else if (a === 'editS') startSessEdit(id);
+  else if (a === 'sEval') setEval(el.dataset.v);
   else if (a === 'pplSplit') {
     e.preventDefault();
     const k = el.dataset.k, p = getPeople().find(x => x.vars.some(v => v.key === k)); if (!p) return;
@@ -1417,7 +1455,7 @@ document.addEventListener('click', async e => {
   else if (a === 'delS') {
     const s = data.sessions.find(x => x.id === id); if (!s) return;
     if (!(await ask(`Session vom ${fmtDT(s.dt)} (${esc(s.strain)}, ${gr(s.grams)}) löschen?<br>Die Menge geht zurück in den Bestand.`, 'Löschen', 'Abbrechen', true))) return;
-    data.sessions = data.sessions.filter(x => x.id !== id); save(); toast('Session gelöscht'); renderTab();
+    data.sessions = data.sessions.filter(x => x.id !== id); save(); if (sessEditId === id) resetSessForm(); toast('Session gelöscht'); renderTab();
   }
   else if (a === 'delP') {
     const p = data.purchases.find(x => x.id === id); if (!p) return;
